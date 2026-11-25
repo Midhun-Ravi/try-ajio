@@ -18,5 +18,17 @@ export function selectCanViewResult(state: AppState): boolean {
 }
 
 export function selectBagCount(state: AppState): number {
-  return state.bag.length;
+  return state.bag.reduce((total, item) => total + item.quantity, 0);
+}
+
+export function selectBagSubtotalInr(state: AppState): number {
+  return state.bag.reduce((total, item) => total + item.priceInr * item.quantity, 0);
+}
+
+export function selectBagMrpTotalInr(state: AppState): number {
+  return state.bag.reduce((total, item) => total + item.mrpInr * item.quantity, 0);
+}
+
+export function selectBagSavingsInr(state: AppState): number {
+  return Math.max(0, selectBagMrpTotalInr(state) - selectBagSubtotalInr(state));
 }

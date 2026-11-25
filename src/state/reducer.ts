@@ -1,4 +1,5 @@
 import { getProductById } from '../data/products';
+import { ADD_DEBOUNCE_MS, MAX_BAG_ITEM_QTY } from '../lib/constants';
 import type { AppState, TryOnState } from '../types/models';
 import type { AppAction } from './actions';
 
@@ -21,6 +22,10 @@ export const initialAppState: AppState = {
   },
   bag: [],
 };
+
+export function createBagItemId(productId: string, colourId: string, size: string): string {
+  return `${productId}__${colourId}__${size}`;
+}
 
 export function appReducer(state: AppState, action: AppAction): AppState {
   switch (action.type) {
@@ -95,6 +100,35 @@ export function appReducer(state: AppState, action: AppAction): AppState {
       }
 
       const colourId = state.selectedColourId ?? product.colourId;
+      const itemId = createBagItemId(product.id, colourId, state.selectedSize);
+      const existing = state.bag.find((item) => item.id === itemId);
+
+      if (existing) {
+        // Guard against accidental rapid double-taps while allowing intentional re-adds.
+        if (action.timestamp - existing.addedAt < ADD_DEBOUNCE_MS) {
+          return {
+            ...state,
+            sizeSheetOpen: false,
+            sizeError: false,
+          };
+        }
+
+        return {
+          ...state,
+          sizeSheetOpen: false,
+          sizeError: false,
+          bag: state.bag.map((item) =>
+            item.id === itemId
+              ? {
+                  ...item,
+                  quantity: Math.min(MAX_BAG_ITEM_QTY, item.quantity + 1),
+                  addedAt: action.timestamp,
+                }
+              : item,
+          ),
+        };
+      }
+
       return {
         ...state,
         sizeSheetOpen: false,
@@ -102,16 +136,36 @@ export function appReducer(state: AppState, action: AppAction): AppState {
         bag: [
           ...state.bag,
           {
+            id: itemId,
             productId: product.id,
             colourId,
             size: state.selectedSize,
             priceInr: product.priceInr,
             mrpInr: product.mrpInr,
+            quantity: 1,
             addedAt: action.timestamp,
           },
         ],
       };
     }
+
+    case 'UPDATE_BAG_ITEM_QUANTITY':
+      return {
+        ...state,
+        bag: state.bag.map((item) => {
+          if (item.id !== action.itemId) {
+            return item;
+          }
+          const nextQty = Math.max(1, Math.min(MAX_BAG_ITEM_QTY, item.quantity + action.delta));
+          return { ...item, quantity: nextQty };
+        }),
+      };
+
+    case 'REMOVE_BAG_ITEM':
+      return {
+        ...state,
+        bag: state.bag.filter((item) => item.id !== action.itemId),
+      };
 
     case 'CHOOSE_PHOTO':
       return {

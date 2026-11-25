@@ -6,7 +6,7 @@ import { COPY } from '../data/copy';
 import { TRYON_ASSETS_BY_ID } from '../data/tryonAssets';
 import { useFocusOnMount } from '../hooks/useFocusOnMount';
 import { productRoute, ROUTES } from '../lib/routes';
-import { resetTryOn } from '../state/actions';
+import { openSizeSheet, resetTryOn } from '../state/actions';
 import { useAppDispatch, useAppState } from '../state/AppProvider';
 import { selectActiveProduct } from '../state/selectors';
 import './ResultScreen.css';
@@ -25,7 +25,7 @@ export function ResultScreen() {
   const tryOnAsset = product.tryOnAssetId ? TRYON_ASSETS_BY_ID[product.tryOnAssetId] : undefined;
 
   const handleSelectSize = () => {
-    navigate(productRoute(product.id), { state: { focusSize: true } });
+    dispatch(openSizeSheet());
   };
 
   const handleChooseAnother = () => {

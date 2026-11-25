@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { ColourPicker } from '../components/pdp/ColourPicker';
 import { DeliveryInfo } from '../components/pdp/DeliveryInfo';
 import { Gallery } from '../components/pdp/Gallery';
@@ -25,10 +25,8 @@ export function ProductScreen() {
   const state = useAppState();
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
-  const location = useLocation();
   const { showToast } = useToast();
   const headingRef = useFocusOnMount(`product-${productId ?? ''}`);
-  const focusSize = Boolean((location.state as { focusSize?: boolean } | null)?.focusSize);
 
   useEffect(() => {
     if (product && state.selectedProductId !== product.id) {
@@ -36,34 +34,18 @@ export function ProductScreen() {
     }
   }, [dispatch, product, state.selectedProductId]);
 
-  useEffect(() => {
-    if (product && focusSize) {
-      const sizeSection = document.getElementById('pdp-size-section');
-      const sizeHeading = document.getElementById('pdp-size-heading');
-      if (sizeSection && typeof sizeSection.scrollIntoView === 'function') {
-        sizeSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-      sizeHeading?.focus({ preventScroll: true });
-    }
-  }, [product, focusSize]);
-
   if (!product) {
     return <NotFoundScreen />;
   }
 
   const handleAddToBag = () => {
     if (!state.selectedSize) {
-      dispatch(addToBagAttempt());
-      const sizeSection = document.getElementById('pdp-size-section');
-      if (sizeSection && typeof sizeSection.scrollIntoView === 'function') {
-        sizeSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-      showToast(COPY.screens.product.sizePromptError);
+      dispatch(addToBagAttempt(Date.now()));
       return;
     }
 
-    dispatch(addToBagAttempt());
-    navigate(ROUTES.BAG);
+    dispatch(addToBagAttempt(Date.now()));
+    navigate(ROUTES.BAG, { state: { justAdded: true } });
   };
 
   return (
@@ -95,7 +77,7 @@ export function ProductScreen() {
       <SizeChips
         sizes={product.sizes}
         selectedSize={state.selectedSize}
-        sizeError={state.sizeError}
+        sizeError={state.sizeError && !state.sizeSheetOpen}
         onSelectSize={(size) => {
           dispatch(selectSize(size));
         }}

@@ -2,6 +2,10 @@ import { useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { COPY } from '../../data/copy';
 import { ROUTES } from '../../lib/routes';
+import { closeSizeSheet } from '../../state/actions';
+import { useAppDispatch, useAppState } from '../../state/AppProvider';
+import { selectActiveProduct } from '../../state/selectors';
+import { SizeSheet } from '../size/SizeSheet';
 import { AboutSheet } from '../ui/AboutSheet';
 import { ToastProvider } from '../ui/Toast';
 import { DisclosureFooter } from './DisclosureFooter';
@@ -74,26 +78,24 @@ function getRouteMeta(pathname: string): RouteMeta {
   };
 }
 
-function isFocusSizeState(value: unknown): boolean {
-  return (
-    typeof value === 'object' &&
-    value !== null &&
-    'focusSize' in value &&
-    (value as { focusSize?: unknown }).focusSize === true
-  );
-}
-
 export function AppShell() {
   const location = useLocation();
+  const state = useAppState();
+  const dispatch = useAppDispatch();
   const [aboutOpen, setAboutOpen] = useState(false);
+
   const meta = getRouteMeta(location.pathname);
-  const focusSize = isFocusSizeState(location.state);
+  const activeProduct = selectActiveProduct(state);
 
   useEffect(() => {
-    if (!focusSize && typeof window.scrollTo === 'function') {
+    if (typeof window.scrollTo === 'function') {
       window.scrollTo(0, 0);
     }
-  }, [location.pathname, focusSize]);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    dispatch(closeSizeSheet());
+  }, [dispatch, location.pathname]);
 
   return (
     <ToastProvider>
@@ -130,6 +132,8 @@ export function AppShell() {
               setAboutOpen(false);
             }}
           />
+
+          {activeProduct ? <SizeSheet open={state.sizeSheetOpen} product={activeProduct} /> : null}
         </div>
       </div>
     </ToastProvider>

@@ -141,12 +141,28 @@ export const COPY = {
     bag: {
       topBarTitle: 'Shopping Bag',
       heading: 'Shopping Bag',
+      addedBanner: 'Added to bag (demo session)',
       emptyHeading: 'Your bag is empty',
       emptyBody: 'No items have been added in this session yet.',
       continueShoppingCta: 'Continue shopping',
-      prototypeFooterNote: 'Prototype only. No payment or order is processed.',
-      placeholderNote:
-        'M1 scaffold placeholder for Shopping Bag. Added item confirmation and details will be completed in M4.',
+      summaryHeading: 'Order Summary (Demo)',
+      totalMrpLabel: 'Total MRP',
+      bagDiscountLabel: 'Demo Discount',
+      subtotalLabel: 'Subtotal',
+      removeItemLabel: 'Remove',
+      decreaseQtyAria: 'Decrease quantity',
+      increaseQtyAria: 'Increase quantity',
+      prototypeFooterNote:
+        'Educational prototype only. No checkout, payment, delivery address, or real order is processed.',
+    },
+    sizeSheet: {
+      title: 'Select Size',
+      helperNote: 'Check the size chart on the product page.',
+      missingSizePrompt: 'Please select an available size to add to bag.',
+      addToBagCta: 'Add To Bag',
+      cancelCta: 'Cancel',
+      closeAriaLabel: 'Close size selection',
+      disabledReason: 'Select an available size above to continue.',
     },
     notFound: {
       topBarTitle: 'Page Not Found',

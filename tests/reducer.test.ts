@@ -8,6 +8,7 @@ import {
   generationFailed,
   generationSucceeded,
   openSizeSheet,
+  removeBagItem,
   resetDemo,
   resetTryOn,
   selectProduct,
@@ -15,8 +16,9 @@ import {
   setConsent,
   startGeneration,
   toggleSimulateFailure,
+  updateBagItemQuantity,
 } from '../src/state/actions';
-import { appReducer, initialAppState } from '../src/state/reducer';
+import { appReducer, createBagItemId, initialAppState } from '../src/state/reducer';
 
 describe('appReducer', () => {
   it('selects a valid product and resets size and try-on state', () => {
@@ -85,7 +87,7 @@ describe('appReducer', () => {
     expect(next.bag).toHaveLength(0);
   });
 
-  it('adds item to bag when an available size is selected', () => {
+  it('adds item to bag with quantity 1 when an available size is selected', () => {
     let state = appReducer(initialAppState, selectProduct(DEMO_PRODUCT_ID));
     state = appReducer(state, openSizeSheet());
     state = appReducer(state, selectSize('M'));
@@ -95,14 +97,60 @@ describe('appReducer', () => {
     expect(state.sizeError).toBe(false);
     expect(state.bag).toEqual([
       {
+        id: createBagItemId(DEMO_PRODUCT_ID, 'brown', 'M'),
         productId: DEMO_PRODUCT_ID,
         colourId: 'brown',
         size: 'M',
         priceInr: 380,
         mrpInr: 999,
+        quantity: 1,
         addedAt: 1700000000000,
       },
     ]);
+  });
+
+  it('blocks accidental rapid double-taps while incrementing quantity on intentional re-add', () => {
+    let state = appReducer(initialAppState, selectProduct(DEMO_PRODUCT_ID));
+    state = appReducer(state, selectSize('M'));
+    state = appReducer(state, addToBagAttempt(10000));
+    expect(state.bag[0]?.quantity).toBe(1);
+
+    // Rapid tap 200ms later is ignored
+    state = appReducer(state, addToBagAttempt(10200));
+    expect(state.bag).toHaveLength(1);
+    expect(state.bag[0]?.quantity).toBe(1);
+
+    // Intentional re-add 1000ms later increments quantity
+    state = appReducer(state, addToBagAttempt(11000));
+    expect(state.bag).toHaveLength(1);
+    expect(state.bag[0]?.quantity).toBe(2);
+
+    // Different size creates a separate bag item
+    state = appReducer(state, selectSize('L'));
+    state = appReducer(state, addToBagAttempt(11100));
+    expect(state.bag).toHaveLength(2);
+    expect(state.bag[1]?.size).toBe('L');
+    expect(state.bag[1]?.quantity).toBe(1);
+  });
+
+  it('updates bag item quantity with bounds [1..10] and removes items', () => {
+    let state = appReducer(initialAppState, selectProduct(DEMO_PRODUCT_ID));
+    state = appReducer(state, selectSize('S'));
+    state = appReducer(state, addToBagAttempt(1000));
+
+    const itemId = createBagItemId(DEMO_PRODUCT_ID, 'brown', 'S');
+    state = appReducer(state, updateBagItemQuantity(itemId, 1));
+    expect(state.bag[0]?.quantity).toBe(2);
+
+    state = appReducer(state, updateBagItemQuantity(itemId, -1));
+    expect(state.bag[0]?.quantity).toBe(1);
+
+    // Cannot decrement below 1
+    state = appReducer(state, updateBagItemQuantity(itemId, -1));
+    expect(state.bag[0]?.quantity).toBe(1);
+
+    state = appReducer(state, removeBagItem(itemId));
+    expect(state.bag).toHaveLength(0);
   });
 
   it('clears sizeError when closing the size sheet', () => {

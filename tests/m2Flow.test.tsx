@@ -96,25 +96,30 @@ describe('M2 shopping flow: catalogue, PDP, gallery, and TRY entry point', () =>
     expect(backLink.getAttribute('href')).toBe(`/product/${BUDA_BROWN_SHIRT.id}`);
   });
 
-  it('enforces size selection before Add To Bag and keeps XXL non-selectable', async () => {
+  it('enforces size selection via SizeSheet before Add To Bag and keeps XXL non-selectable', async () => {
     const user = userEvent.setup();
     renderFlow(`/product/${BUDA_BROWN_SHIRT.id}`);
 
     const addBtn = screen.getByRole('button', { name: COPY.screens.product.addToBagCta });
     await user.click(addBtn);
 
-    expect(screen.getByRole('alert').textContent).toBe(COPY.screens.product.sizePromptError);
+    const dialog = screen.getByRole('dialog', { name: COPY.screens.sizeSheet.title });
+    expect(within(dialog).getByRole('alert').textContent).toBe(
+      COPY.screens.sizeSheet.missingSizePrompt,
+    );
 
-    const xxlBtn = screen.getByRole('button', { name: /XXL/i });
+    const xxlBtn = within(dialog).getByRole('button', { name: /XXL/i });
     expect(xxlBtn.getAttribute('aria-disabled')).toBe('true');
     await user.click(xxlBtn);
     expect(xxlBtn.getAttribute('aria-pressed')).toBeNull();
 
-    const mBtn = screen.getByRole('button', { name: 'M' });
+    const mBtn = within(dialog).getByRole('button', { name: 'M' });
     await user.click(mBtn);
     expect(mBtn.getAttribute('aria-pressed')).toBe('true');
 
-    await user.click(addBtn);
+    await user.click(
+      within(dialog).getByRole('button', { name: COPY.screens.sizeSheet.addToBagCta }),
+    );
     expect(screen.getByRole('heading', { level: 1, name: COPY.screens.bag.heading })).toBeTruthy();
   });
 });

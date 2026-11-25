@@ -1,0 +1,190 @@
+.size-sheet {
+  width: min(100%, var(--shell-max-width));
+  max-width: var(--shell-max-width);
+  margin: auto auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background-color: var(--color-bg-surface);
+  color: var(--color-ink-primary);
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.16);
+}
+
+.size-sheet::backdrop {
+  background-color: rgba(17, 24, 39, 0.5);
+}
+
+.size-sheet__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-4) calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+}
+
+.size-sheet__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.size-sheet__title {
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.size-sheet__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  border-radius: var(--radius-pill);
+}
+
+.size-sheet__close:hover {
+  background-color: var(--color-bg-muted);
+}
+
+.size-sheet__product {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-subtle);
+}
+
+.size-sheet__thumb {
+  width: 48px;
+  height: 64px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  flex-shrink: 0;
+  background-color: var(--color-bg-muted);
+}
+
+.size-sheet__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.size-sheet__brand {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-ink-primary);
+}
+
+.size-sheet__name {
+  font-size: var(--text-xs);
+  color: var(--color-ink-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.size-sheet__colour {
+  font-size: 11px;
+  color: var(--color-ink-muted);
+}
+
+.size-sheet__price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.size-sheet__price {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-ink-primary);
+}
+
+.size-sheet__mrp {
+  font-size: 11px;
+  color: var(--color-ink-muted);
+  text-decoration: line-through;
+}
+
+.size-sheet__discount {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-offer-green);
+}
+
+.size-sheet__error {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.size-sheet__sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.size-sheet__chip {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 54px;
+  min-height: var(--touch-target-min);
+  padding: 4px var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-surface);
+  color: var(--color-ink-primary);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.size-sheet__chip--selected {
+  border-color: var(--color-bg-dark);
+  background-color: var(--color-bg-dark);
+  color: var(--color-ink-inverse);
+}
+
+.size-sheet__chip--unavailable {
+  border-style: dashed;
+  background-color: var(--color-bg-muted);
+  color: var(--color-ink-muted);
+  cursor: not-allowed;
+}
+
+.size-sheet__chip--unavailable > span:first-child {
+  text-decoration: line-through;
+}
+
+.size-sheet__oos {
+  font-size: 10px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.size-sheet__helper {
+  font-size: var(--text-xs);
+  color: var(--color-ink-secondary);
+}
+
+.size-sheet__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.size-sheet__disabled-reason {
+  font-size: var(--text-xs);
+  color: var(--color-ink-muted);
+  text-align: center;
+}

@@ -98,11 +98,13 @@ export interface TryOnState {
 }
 
 export interface BagItem {
+  id: string;
   productId: string;
   colourId: string;
   size: SizeLabel;
   priceInr: number;
   mrpInr: number;
+  quantity: number;
   addedAt: number;
 }
 

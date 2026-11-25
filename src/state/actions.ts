@@ -6,6 +6,8 @@ export type AppAction =
   | { type: 'OPEN_SIZE_SHEET' }
   | { type: 'CLOSE_SIZE_SHEET' }
   | { type: 'ADD_TO_BAG_ATTEMPT'; timestamp: number }
+  | { type: 'UPDATE_BAG_ITEM_QUANTITY'; itemId: string; delta: 1 | -1 }
+  | { type: 'REMOVE_BAG_ITEM'; itemId: string }
   | { type: 'CHOOSE_PHOTO'; source: PhotoSource }
   | { type: 'SET_CONSENT'; acknowledged: boolean }
   | { type: 'START_GENERATION' }
@@ -37,6 +39,17 @@ export const closeSizeSheet = (): AppAction => ({
 export const addToBagAttempt = (timestamp: number = Date.now()): AppAction => ({
   type: 'ADD_TO_BAG_ATTEMPT',
   timestamp,
+});
+
+export const updateBagItemQuantity = (itemId: string, delta: 1 | -1): AppAction => ({
+  type: 'UPDATE_BAG_ITEM_QUANTITY',
+  itemId,
+  delta,
+});
+
+export const removeBagItem = (itemId: string): AppAction => ({
+  type: 'REMOVE_BAG_ITEM',
+  itemId,
 });
 
 export const choosePhoto = (source: PhotoSource): AppAction => ({

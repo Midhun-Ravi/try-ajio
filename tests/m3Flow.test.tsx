@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -187,15 +187,17 @@ describe('M3 virtual try-on journey', () => {
 
     await user.click(screen.getByRole('button', { name: COPY.screens.result.selectSizeCta }));
 
-    expect(
-      screen.getByRole('heading', {
-        level: 1,
-        name: `${BUDA_BROWN_SHIRT.brand} ${BUDA_BROWN_SHIRT.name}`,
-      }),
-    ).toBeTruthy();
-
-    const mBtn = screen.getByRole('button', { name: 'M' });
+    const dialog = screen.getByRole('dialog', { name: COPY.screens.sizeSheet.title });
+    const mBtn = within(dialog).getByRole('button', { name: 'M' });
     expect(mBtn.getAttribute('aria-pressed')).toBe('true');
+
+    await user.click(
+      within(dialog).getByRole('button', { name: COPY.screens.sizeSheet.cancelCta }),
+    );
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(
+      screen.getByRole('heading', { level: 1, name: COPY.screens.result.heading }),
+    ).toBeTruthy();
   });
 
   it('resets try-on when choosing another photo from result while preserving product context', async () => {
