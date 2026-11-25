@@ -70,4 +70,4 @@ All imagery under `src/assets/` (`catalogue/shirt-01.webp`–`shirt-05.webp`, `p
 
 ## Live Demo
 
-Deployment URL: *Pending M6 release.*
+Deployment URL: https://try-ajio.vercel.app

@@ -1,8 +1,9 @@
-# TRY — Quality Assurance Report (Milestone M5)
+# TRY — Quality Assurance Report (v1.0 Release)
 
 **Project:** `try-ajio` (Virtual Try-On Portfolio Prototype)
 **Baseline Specification:** `TECH_SPEC.md` v1.1
-**Scope:** End-to-end QA, accessibility review, visual refinement, and regression verification through Milestone M5
+**Production URL:** https://try-ajio.vercel.app
+**Scope:** End-to-end QA, accessibility review, visual refinement, and M6.4 final production verification
 
 ---
 
@@ -28,7 +29,7 @@
 | AC-16 | Zero horizontal scroll at `320`, `360`, `390`, `440`, `1280px`; desktop shell centered `480px` | Browser viewport checks | **Pass** |
 | AC-17 | Zero external network requests; zero `localStorage`/`sessionStorage`/`indexedDB` entries | Automated (`privacyGuards.test.ts`) + Browser network log | **Pass** |
 | AC-18 | Persistent disclosure `"Independent educational concept. Not an official AJIO product."` + `AboutSheet` unvalidated hypothesis | Automated (`routes.test.tsx`) + Browser | **Pass** |
-| AC-19 | Lighthouse (mobile) Accessibility `>= 95`, Performance `>= 85` on production URL | Deferred to M6 public Vercel URL | **Pending M6** |
+| AC-19 | Lighthouse (mobile) Accessibility `>= 95`, Performance `>= 85` on production URL | `lighthouse@12.2.1` mobile audit on `https://try-ajio.vercel.app/` (`Accessibility: 100`, `Performance: 99`, `Best Practices: 100`, `SEO: 50`) | **Pass** |
 | AC-20 | `lint`, `typecheck`, `test`, `build` pass with zero errors | Automated CLI verification | **Pass** |
 
 ---
@@ -70,19 +71,33 @@
 
 - **Embedded image labels:** `before.webp` and `after-buda-brown.webp` have baked-in top-left `Before` and `After (TRY)` labels; removing or standardizing them requires regenerating clean synthetic `.webp` assets in a future asset pass (existing images were preserved undamaged).
 - **Minor accessory/colour variance:** `gallery-01.webp` shows a silver watch whereas `gallery-02.webp`/`03.webp` show a dark-strap watch; deferred as synthetic asset polish.
-- **Screen-reader & Lighthouse audit:** Full VoiceOver/TalkBack screen-reader pass and mobile Lighthouse audit against the production HTTPS URL are scheduled for M6.
-- **Accessibility scope note:** Accessibility targets WCAG 2.2 AA practices (semantic landmarks, keyboard operability, focus restoration, reduced motion, contrast, 44px primary targets), but full formal WCAG certification has not been conducted without an external audit and assistive-technology hardware pass.
+- **Screen-reader hardware pass:** Full VoiceOver/TalkBack screen-reader testing on real mobile devices has not been executed locally.
+- **Accessibility scope note:** Accessibility targets WCAG 2.2 AA practices (semantic landmarks, keyboard operability, focus restoration, reduced motion, contrast, 44px primary targets) and scored `100` in automated mobile Lighthouse Accessibility, but full formal WCAG certification has not been conducted without an external audit and assistive-technology hardware pass.
 
 ---
 
-## 5. Physical-Device Testing Status
+## 5. Production Verification & Lighthouse Audit (M6.4)
 
-- **Desktop browser emulation (Headless Chromium):** Verified across `320×568`, `360×640`, `390×844`, `440×932`, and `1280×800`.
-- **Physical Android Chrome hardware:** **Untested locally** (scheduled / recorded as untested unless tested post-deploy).
-- **Physical iOS Safari hardware:** **Untested locally** (`100dvh`, safe-area insets, and touch gestures require real iPhone verification if available).
+Verified against the live production site **https://try-ajio.vercel.app** (deployed from commit `8aef7ae`, matching asset hashes `/assets/index-B7yWgmTF.js` and `/assets/index-D-AL8k6d.css`):
+
+- **Public access & security headers:** Unauthenticated HTTP `200` on `/`, `/product/buda-brown-shirt`, `/bag`, and `/robots.txt` (`Disallow: /`); `<meta name="robots" content="noindex, nofollow" />`, `Content-Security-Policy` (`connect-src 'none'`), `X-Content-Type-Options: nosniff`, and `Referrer-Policy: no-referrer` verified.
+- **Mobile Lighthouse audit (`lighthouse@12.2.1`, headless Chrome, `formFactor: mobile`, `https://try-ajio.vercel.app/`):**
+  - **Performance:** `99` (`FCP: 1.2 s`, `LCP: 1.3 s`, `TBT: 110 ms`, `CLS: 0`)
+  - **Accessibility:** `100`
+  - **Best Practices:** `100`
+  - **SEO:** `50` (expected per NFR-9 due to `noindex`, `robots.txt` `Disallow: /`, and omitted `meta-description`)
+- **Production browser E2E verification:** Completed Catalogue → BUDA PDP → `TRY ON ME` → Photo Selection (`0` file inputs, simulated upload sheet, consent gating) → Simulated Generation (including cancellation with `4.2s` no-stale-timer check, and Demo Controls failure toggle + retry) → Before/After Result (`Before`/`50 / 50`/`After` presets, keyboard `ArrowRight`/`Home`/`End`, mouse drag) → `SizeSheet` → `/bag` (quantity `+`/`−`, subtotal, remove, empty state) → `Continue shopping`. Direct route navigation and page reloads on `/product/buda-brown-shirt` and `/bag` returned HTTP `200`; fresh-session `/try/result` redirected to `/`. `0` console errors, `0` failed requests, `0` external runtime requests.
 
 ---
 
-## 6. Release Readiness Assessment
+## 6. Browser Emulation vs Physical-Device Testing Status
 
-**Ready for Milestone M6 (GitHub & Vercel deployment)** pending Product Owner review and sign-off on M5. All functional journeys, privacy/security guardrails, automated unit/integration checks, production build targets (`70.2 kB` gzipped JS vs `150 kB` target), and responsive viewport checks pass locally.
+- **Desktop browser emulation (Headless Chromium):** Verified on production across `320×568`, `360×640`, `390×844`, `440×932`, and `1280×800` (`0` horizontal overflow, centered `480px` shell on `1280×800`).
+- **Physical Android Chrome hardware:** **Untested locally.**
+- **Physical iOS Safari hardware:** **Untested locally** (`100dvh`, safe-area insets, and touch gestures on real iOS hardware remain unverified).
+
+---
+
+## 7. Release Status
+
+**TRY v1.0 Released** at **https://try-ajio.vercel.app** (code freeze in effect). All functional, privacy/security, responsive, automated test (`9` files, `41` tests), production build, and mobile Lighthouse checks pass at **₹0** hosting/API cost; physical Android/iOS device checks are documented as untested locally.
