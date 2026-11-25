@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+coverage/
+*.tsbuildinfo
+
+# Vercel
+.vercel/
+
+# Environment
+.env*
+
+# Reference screenshots (LOCAL ONLY - NEVER COMMIT)
+/references
+references/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.local

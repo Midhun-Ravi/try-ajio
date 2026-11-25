@@ -1,0 +1,48 @@
+.app-viewport {
+  display: flex;
+  justify-content: center;
+  min-height: 100dvh;
+  width: 100%;
+  background-color: var(--color-bg-outer);
+}
+
+.app-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--shell-max-width);
+  min-height: 100dvh;
+  background-color: var(--color-bg-surface);
+  box-shadow: var(--shadow-shell);
+}
+
+.app-shell__skip-link {
+  position: absolute;
+  left: -9999px;
+  top: var(--space-2);
+  z-index: var(--z-sheet);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-dark);
+  color: var(--color-ink-inverse);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.app-shell__skip-link:focus {
+  left: var(--space-3);
+}
+
+.app-shell__main {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4);
+}
+
+@media (max-width: 480px) {
+  .app-shell {
+    box-shadow: none;
+  }
+}
