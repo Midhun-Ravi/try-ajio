@@ -1,0 +1,120 @@
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
+import { describe, expect, it } from 'vitest';
+import { CATALOGUE_ITEMS } from '../src/data/catalogue';
+import { COPY } from '../src/data/copy';
+import { BUDA_BROWN_SHIRT } from '../src/data/products';
+import { AppRoutes } from '../src/router';
+import { AppProvider } from '../src/state/AppProvider';
+import { initialAppState } from '../src/state/reducer';
+
+function renderFlow(initialRoute = '/') {
+  return render(
+    <AppProvider initialState={initialAppState}>
+      <MemoryRouter initialEntries={[initialRoute]}>
+        <AppRoutes />
+      </MemoryRouter>
+    </AppProvider>,
+  );
+}
+
+describe('M2 shopping flow: catalogue, PDP, gallery, and TRY entry point', () => {
+  it('renders 5 catalogue products, shows demo toast for non-interactive items, and navigates to BUDA PDP', async () => {
+    const user = userEvent.setup();
+    renderFlow('/');
+
+    for (const item of CATALOGUE_ITEMS) {
+      expect(screen.getByText(item.brand)).toBeTruthy();
+    }
+
+    const demoCard = screen.getByRole('button', { name: /DEMO · NORTHLINE/i });
+    await user.click(demoCard);
+    expect(screen.getByText(COPY.demoToasts.nonInteractiveProduct)).toBeTruthy();
+    expect(
+      screen.getByRole('heading', { level: 1, name: COPY.screens.listing.heading }),
+    ).toBeTruthy();
+
+    const budaLink = screen.getByRole('link', { name: /BUDA JEANS CO/i });
+    await user.click(budaLink);
+
+    expect(
+      screen.getByRole('heading', {
+        level: 1,
+        name: `${BUDA_BROWN_SHIRT.brand} ${BUDA_BROWN_SHIRT.name}`,
+      }),
+    ).toBeTruthy();
+    expect(screen.getByText('₹380')).toBeTruthy();
+    expect(screen.getByText('MRP ₹999')).toBeTruthy();
+    expect(screen.getByText('62% off')).toBeTruthy();
+    expect(screen.getByText('My Product Details')).toBeTruthy();
+    expect(screen.getByText('Customer Opinion')).toBeTruthy();
+  });
+
+  it('navigates across all 3 gallery images via next/previous controls and dots', async () => {
+    const user = userEvent.setup();
+    renderFlow(`/product/${BUDA_BROWN_SHIRT.id}`);
+
+    const gallery = screen.getByRole('region', { name: 'Product gallery' });
+    const images = within(gallery).getAllByRole('img');
+    expect(images).toHaveLength(3);
+
+    const tabs = within(gallery).getAllByRole('tab');
+    expect(tabs[0]?.getAttribute('aria-selected')).toBe('true');
+
+    const nextBtn = within(gallery).getByRole('button', { name: 'Next product image' });
+    await user.click(nextBtn);
+    expect(tabs[1]?.getAttribute('aria-selected')).toBe('true');
+
+    const thirdTab = tabs[2];
+    if (!thirdTab) {
+      throw new Error('Expected third gallery tab');
+    }
+    await user.click(thirdTab);
+    expect(thirdTab.getAttribute('aria-selected')).toBe('true');
+    expect(nextBtn.hasAttribute('disabled')).toBe(true);
+
+    const prevBtn = within(gallery).getByRole('button', { name: 'Previous product image' });
+    await user.click(prevBtn);
+    expect(tabs[1]?.getAttribute('aria-selected')).toBe('true');
+  });
+
+  it('navigates from TRY ON ME button to /try/photo while preserving selected product context', async () => {
+    const user = userEvent.setup();
+    renderFlow('/');
+
+    await user.click(screen.getByRole('link', { name: /BUDA JEANS CO/i }));
+
+    const tryOnBtn = screen.getByRole('button', { name: COPY.screens.product.tryOnAriaLabel });
+    await user.click(tryOnBtn);
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: COPY.screens.photoSelect.heading }),
+    ).toBeTruthy();
+
+    const backLink = screen.getByRole('link', { name: COPY.app.backAriaLabel });
+    expect(backLink.getAttribute('href')).toBe(`/product/${BUDA_BROWN_SHIRT.id}`);
+  });
+
+  it('enforces size selection before Add To Bag and keeps XXL non-selectable', async () => {
+    const user = userEvent.setup();
+    renderFlow(`/product/${BUDA_BROWN_SHIRT.id}`);
+
+    const addBtn = screen.getByRole('button', { name: COPY.screens.product.addToBagCta });
+    await user.click(addBtn);
+
+    expect(screen.getByRole('alert').textContent).toBe(COPY.screens.product.sizePromptError);
+
+    const xxlBtn = screen.getByRole('button', { name: /XXL/i });
+    expect(xxlBtn.getAttribute('aria-disabled')).toBe('true');
+    await user.click(xxlBtn);
+    expect(xxlBtn.getAttribute('aria-pressed')).toBeNull();
+
+    const mBtn = screen.getByRole('button', { name: 'M' });
+    await user.click(mBtn);
+    expect(mBtn.getAttribute('aria-pressed')).toBe('true');
+
+    await user.click(addBtn);
+    expect(screen.getByRole('heading', { level: 1, name: COPY.screens.bag.heading })).toBeTruthy();
+  });
+});

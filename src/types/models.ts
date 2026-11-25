@@ -13,6 +13,7 @@ export interface ColourOption {
   label: string;
   hex: string;
   interactive: boolean;
+  swatchSrc?: string;
 }
 
 export interface SizeOption {
@@ -25,10 +26,24 @@ export interface ProductInfoRow {
   value: string;
 }
 
+export interface RatingDistributionRow {
+  stars: 5 | 4 | 3 | 2 | 1;
+  percent: number;
+}
+
+export interface OpinionMetricRow {
+  label: string;
+  percent: number;
+  highlight?: boolean;
+}
+
 export interface RatingsSummary {
   average: number;
   count: number;
   isDemoData: true;
+  distribution?: readonly RatingDistributionRow[];
+  sizeAndFitOpinion?: readonly OpinionMetricRow[];
+  qualityOpinion?: readonly OpinionMetricRow[];
 }
 
 export interface Product {
@@ -39,6 +54,8 @@ export interface Product {
   colours: ColourOption[];
   priceInr: number;
   mrpInr: number;
+  offerPriceInr?: number;
+  couponCode?: string;
   images: ProductImage[];
   sizes: SizeOption[];
   info: ProductInfoRow[];
@@ -52,6 +69,10 @@ export interface CatalogueItem {
   name: string;
   priceInr: number;
   mrpInr: number;
+  offerPriceInr?: number;
+  rating: number;
+  ratingCount: number;
+  tagLabel?: string;
   image: ProductImage;
   isDemoProduct: boolean;
 }

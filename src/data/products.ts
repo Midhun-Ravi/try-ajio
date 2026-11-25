@@ -1,4 +1,6 @@
 import gallery01 from '../assets/product/buda-brown-shirt/gallery-01.webp';
+import gallery02 from '../assets/product/buda-brown-shirt/gallery-02.webp';
+import gallery03 from '../assets/product/buda-brown-shirt/gallery-03.webp';
 import { DEFAULT_TRYON_ASSET_ID, DEMO_PRODUCT_ID } from '../lib/constants';
 import type { Product } from '../types/models';
 import { BUDA_SHIRT_SIZES } from './sizes';
@@ -9,18 +11,40 @@ export const BUDA_BROWN_SHIRT: Product = {
   name: 'Men Regular Fit Shirt with Spread Collar',
   colourId: 'brown',
   colours: [
-    { id: 'brown', label: 'Brown', hex: '#4b3124', interactive: true },
+    {
+      id: 'brown',
+      label: 'Brown',
+      hex: '#4b3124',
+      interactive: true,
+      swatchSrc: gallery01,
+    },
     { id: 'grey', label: 'Grey', hex: '#b6bcc2', interactive: false },
     { id: 'maroon', label: 'Maroon', hex: '#541e27', interactive: false },
     { id: 'navy', label: 'Navy', hex: '#144466', interactive: false },
   ],
   priceInr: 380,
   mrpInr: 999,
+  offerPriceInr: 266,
+  couponCode: 'NEW30',
   images: [
     {
       id: 'buda-brown-01',
       src: gallery01,
-      alt: 'BUDA JEANS CO Men Regular Fit Brown Shirt with Spread Collar',
+      alt: 'BUDA JEANS CO brown regular fit shirt front view on model',
+      width: 810,
+      height: 1080,
+    },
+    {
+      id: 'buda-brown-02',
+      src: gallery02,
+      alt: 'BUDA JEANS CO brown regular fit shirt side profile view on model',
+      width: 810,
+      height: 1080,
+    },
+    {
+      id: 'buda-brown-03',
+      src: gallery03,
+      alt: 'BUDA JEANS CO brown regular fit shirt rear view on model',
       width: 810,
       height: 1080,
     },
@@ -28,16 +52,39 @@ export const BUDA_BROWN_SHIRT: Product = {
   sizes: [...BUDA_SHIRT_SIZES],
   info: [
     { label: 'Fabric', value: 'Cotton' },
+    { label: 'Mood', value: 'Casual' },
     { label: 'Sleeve', value: 'Full-Length' },
+    { label: 'Transparency', value: 'Opaque' },
+    { label: 'Primary Color', value: 'Brown' },
     { label: 'Collar', value: 'Spread Collar' },
     { label: 'Fit', value: 'Regular Fit' },
-    { label: 'Primary Color', value: 'Brown' },
     { label: 'Package Contains', value: '1 shirt' },
   ],
   ratings: {
     average: 3.3,
     count: 86,
     isDemoData: true,
+    distribution: [
+      { stars: 5, percent: 37 },
+      { stars: 4, percent: 12 },
+      { stars: 3, percent: 12 },
+      { stars: 2, percent: 4 },
+      { stars: 1, percent: 32 },
+    ],
+    sizeAndFitOpinion: [
+      { label: 'Perfect', percent: 70, highlight: true },
+      { label: 'Loose', percent: 3 },
+      { label: 'Tight', percent: 11 },
+      { label: 'Too Loose', percent: 3 },
+      { label: 'Too Tight', percent: 11 },
+    ],
+    qualityOpinion: [
+      { label: 'Excellent', percent: 26 },
+      { label: 'Very Good', percent: 16 },
+      { label: 'Average', percent: 20 },
+      { label: 'Bad', percent: 6 },
+      { label: 'Very Bad', percent: 30, highlight: true },
+    ],
   },
   tryOnAssetId: DEFAULT_TRYON_ASSET_ID,
 };

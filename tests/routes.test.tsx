@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import { COPY } from '../src/data/copy';
+import { BUDA_BROWN_SHIRT } from '../src/data/products';
 import { DEMO_PRODUCT_ID } from '../src/lib/constants';
 import { AppRoutes } from '../src/router';
 import { AppProvider } from '../src/state/AppProvider';
@@ -32,7 +33,10 @@ describe('AppRoutes and route guards', () => {
   it('renders product details for the known demo product and NotFound for unknown product ids', () => {
     renderAtRoute(`/product/${DEMO_PRODUCT_ID}`);
     expect(
-      screen.getByRole('heading', { level: 1, name: COPY.screens.product.heading }),
+      screen.getByRole('heading', {
+        level: 1,
+        name: `${BUDA_BROWN_SHIRT.brand} ${BUDA_BROWN_SHIRT.name}`,
+      }),
     ).toBeTruthy();
 
     renderAtRoute('/product/non-existent-shirt');
@@ -86,7 +90,10 @@ describe('AppRoutes and route guards', () => {
     };
     renderAtRoute('/try/result', withProduct);
     expect(
-      screen.getByRole('heading', { level: 1, name: COPY.screens.product.heading }),
+      screen.getByRole('heading', {
+        level: 1,
+        name: `${BUDA_BROWN_SHIRT.brand} ${BUDA_BROWN_SHIRT.name}`,
+      }),
     ).toBeTruthy();
   });
 

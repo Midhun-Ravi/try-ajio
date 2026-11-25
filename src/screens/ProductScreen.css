@@ -1,0 +1,6 @@
+.product-screen {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  background-color: var(--color-bg-surface);
+}

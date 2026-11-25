@@ -1,0 +1,29 @@
+.listing-screen {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+}
+
+.listing-screen__demo-note {
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-bg-subtle);
+  border-bottom: 1px solid var(--color-border);
+  font-size: 11px;
+  color: var(--color-ink-secondary);
+}
+
+.listing-screen__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-2);
+  padding: var(--space-3);
+  flex: 1 0 auto;
+  align-content: start;
+}
+
+@media (max-width: 340px) {
+  .listing-screen__grid {
+    gap: var(--space-2);
+    padding: var(--space-2);
+  }
+}

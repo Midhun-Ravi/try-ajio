@@ -1,0 +1,139 @@
+.pdp-ratings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4);
+}
+
+.pdp-ratings__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.pdp-ratings__title {
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--color-ink-primary);
+}
+
+.pdp-ratings__demo-tag {
+  font-size: 11px;
+  color: var(--color-ink-muted);
+}
+
+.pdp-ratings__overview {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.pdp-ratings__score-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 84px;
+}
+
+.pdp-ratings__stars {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.pdp-ratings__star--filled {
+  color: #6b7280;
+}
+
+.pdp-ratings__star--empty {
+  color: #d1d5db;
+}
+
+.pdp-ratings__count {
+  font-size: var(--text-xs);
+  color: var(--color-ink-secondary);
+}
+
+.pdp-ratings__dist-list,
+.pdp-ratings__bars {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pdp-ratings__dist-row {
+  display: grid;
+  grid-template-columns: 28px 1fr 34px;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 11px;
+  color: var(--color-ink-secondary);
+}
+
+.pdp-ratings__dist-star {
+  text-align: right;
+}
+
+.pdp-ratings__dist-pct {
+  text-align: right;
+  font-weight: 600;
+}
+
+.pdp-ratings__bar-track {
+  width: 100%;
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-border);
+  overflow: hidden;
+}
+
+.pdp-ratings__bar-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent-navy);
+}
+
+.pdp-ratings__opinion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}
+
+.pdp-ratings__opinion-title {
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--color-ink-primary);
+}
+
+.pdp-ratings__opinion-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.pdp-ratings__opinion-subtitle {
+  font-size: var(--text-xs);
+  color: var(--color-ink-secondary);
+}
+
+.pdp-ratings__opinion-row {
+  display: grid;
+  grid-template-columns: 1fr 120px;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.pdp-ratings__opinion-label {
+  font-size: 11px;
+  color: var(--color-ink-secondary);
+}
+
+.pdp-ratings__opinion-label--bold {
+  font-weight: 700;
+  color: var(--color-ink-primary);
+}

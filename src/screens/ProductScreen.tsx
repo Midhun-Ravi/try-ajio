@@ -1,20 +1,31 @@
 import { useEffect } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
+import { ColourPicker } from '../components/pdp/ColourPicker';
+import { DeliveryInfo } from '../components/pdp/DeliveryInfo';
+import { Gallery } from '../components/pdp/Gallery';
+import { OffersStrip } from '../components/pdp/OffersStrip';
+import { PriceBlock } from '../components/pdp/PriceBlock';
+import { ProductInfo } from '../components/pdp/ProductInfo';
+import { RatingsSummary } from '../components/pdp/RatingsSummary';
+import { SizeChips } from '../components/pdp/SizeChips';
+import { StickyBagBar } from '../components/pdp/StickyBagBar';
+import { useToast } from '../components/ui/Toast';
 import { COPY } from '../data/copy';
 import { getProductById } from '../data/products';
 import { useFocusOnMount } from '../hooks/useFocusOnMount';
-import { computeDiscountPercent, formatInr } from '../lib/format';
 import { ROUTES } from '../lib/routes';
-import { selectProduct } from '../state/actions';
+import { addToBagAttempt, selectProduct, selectSize } from '../state/actions';
 import { useAppDispatch, useAppState } from '../state/AppProvider';
 import { NotFoundScreen } from './NotFoundScreen';
-import './screenPlaceholder.css';
+import './ProductScreen.css';
 
 export function ProductScreen() {
   const { productId } = useParams<{ productId: string }>();
   const product = getProductById(productId);
   const state = useAppState();
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
+  const { showToast } = useToast();
   const headingRef = useFocusOnMount(`product-${productId ?? ''}`);
 
   useEffect(() => {
@@ -27,38 +38,74 @@ export function ProductScreen() {
     return <NotFoundScreen />;
   }
 
-  const discount = computeDiscountPercent(product.mrpInr, product.priceInr);
+  const handleAddToBag = () => {
+    if (!state.selectedSize) {
+      dispatch(addToBagAttempt());
+      const sizeSection = document.getElementById('pdp-size-section');
+      if (sizeSection && typeof sizeSection.scrollIntoView === 'function') {
+        sizeSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      showToast(COPY.screens.product.sizePromptError);
+      return;
+    }
+
+    dispatch(addToBagAttempt());
+    navigate(ROUTES.BAG);
+  };
 
   return (
-    <section className="screen-placeholder" aria-labelledby="product-heading">
-      <h1
-        id="product-heading"
-        ref={headingRef}
-        tabIndex={-1}
-        className="screen-placeholder__heading"
-      >
-        {COPY.screens.product.heading}
+    <article className="product-screen" aria-labelledby="product-heading">
+      <h1 id="product-heading" ref={headingRef} tabIndex={-1} className="sr-only">
+        {`${product.brand} ${product.name}`}
       </h1>
 
-      <div className="screen-placeholder__card">
-        <p className="screen-placeholder__meta">{`${product.brand} — ${product.name}`}</p>
-        <p className="screen-placeholder__meta tabular-nums">
-          {`${formatInr(product.priceInr)} · MRP ${formatInr(product.mrpInr)} · ${String(discount)}% off`}
-        </p>
-        <p className="screen-placeholder__note">{COPY.screens.product.placeholderNote}</p>
+      <Gallery productId={product.id} images={product.images} />
 
-        <div className="screen-placeholder__actions">
-          <Link to={ROUTES.TRY_PHOTO} className="screen-placeholder__link">
-            {COPY.screens.product.tryOnCta}
-          </Link>
-          <Link
-            to={ROUTES.BAG}
-            className="screen-placeholder__link screen-placeholder__link--secondary"
-          >
-            {COPY.screens.product.bagCta}
-          </Link>
-        </div>
-      </div>
-    </section>
+      <PriceBlock product={product} />
+
+      <OffersStrip
+        offerPriceInr={product.offerPriceInr}
+        couponCode={product.couponCode}
+        onOfferTap={() => {
+          showToast(COPY.demoToasts.controlDemoOnly);
+        }}
+      />
+
+      <ColourPicker
+        colours={product.colours}
+        selectedColourId={state.selectedColourId}
+        onNonInteractiveColourTap={() => {
+          showToast(COPY.demoToasts.colourDemoOnly);
+        }}
+      />
+
+      <SizeChips
+        sizes={product.sizes}
+        selectedSize={state.selectedSize}
+        sizeError={state.sizeError}
+        onSelectSize={(size) => {
+          dispatch(selectSize(size));
+        }}
+        onSizeChartTap={() => {
+          showToast(COPY.demoToasts.controlDemoOnly);
+        }}
+      />
+
+      <DeliveryInfo selectedSize={state.selectedSize} />
+
+      <ProductInfo rows={product.info} />
+
+      <RatingsSummary ratings={product.ratings} />
+
+      <StickyBagBar
+        onAddToBag={handleAddToBag}
+        onShareTap={() => {
+          showToast(COPY.demoToasts.controlDemoOnly);
+        }}
+        onWishlistTap={() => {
+          showToast(COPY.demoToasts.controlDemoOnly);
+        }}
+      />
+    </article>
   );
 }

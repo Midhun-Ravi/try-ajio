@@ -3,18 +3,22 @@ import { COPY } from '../../data/copy';
 import { ROUTES } from '../../lib/routes';
 import { selectBagCount } from '../../state/selectors';
 import { useAppState } from '../../state/AppProvider';
-import { BackIcon, BagIcon } from '../icons/Icons';
+import { BackIcon, BagIcon, HeartIcon, SearchIcon } from '../icons/Icons';
+import { useToast } from '../ui/Toast';
 import './TopBar.css';
 
 interface TopBarProps {
   title: string;
+  subtitle?: string;
   showBack: boolean;
+  showUtilityIcons: boolean;
 }
 
-export function TopBar({ title, showBack }: TopBarProps) {
+export function TopBar({ title, subtitle, showBack, showUtilityIcons }: TopBarProps) {
   const navigate = useNavigate();
   const state = useAppState();
   const bagCount = selectBagCount(state);
+  const { showToast } = useToast();
 
   const handleBack = () => {
     const historyState = window.history.state as { idx?: number } | null;
@@ -37,16 +41,42 @@ export function TopBar({ title, showBack }: TopBarProps) {
           >
             <BackIcon />
           </button>
-        ) : (
-          <span className="top-bar__brand" aria-label={COPY.app.title}>
-            {COPY.app.title}
-          </span>
-        )}
-        <span className="top-bar__title">{title}</span>
+        ) : null}
+
+        {title ? (
+          <div className="top-bar__heading-group">
+            <span className="top-bar__title">{title}</span>
+            {subtitle ? <span className="top-bar__subtitle">{subtitle}</span> : null}
+          </div>
+        ) : null}
       </div>
 
       <div className="top-bar__right">
-        <span className="top-bar__badge">{COPY.app.milestoneTag}</span>
+        {showUtilityIcons ? (
+          <>
+            <button
+              type="button"
+              className="top-bar__icon-btn"
+              onClick={() => {
+                showToast(COPY.demoToasts.controlDemoOnly);
+              }}
+              aria-label={COPY.app.searchAriaLabel}
+            >
+              <SearchIcon />
+            </button>
+            <button
+              type="button"
+              className="top-bar__icon-btn"
+              onClick={() => {
+                showToast(COPY.demoToasts.controlDemoOnly);
+              }}
+              aria-label={COPY.app.wishlistAriaLabel}
+            >
+              <HeartIcon />
+            </button>
+          </>
+        ) : null}
+
         <Link
           to={ROUTES.BAG}
           className="top-bar__icon-btn top-bar__bag-link"

@@ -1,0 +1,119 @@
+.pdp-price-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.pdp-price-block__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.pdp-price-block__titles {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.pdp-price-block__brand {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-ink-primary);
+}
+
+.pdp-price-block__name {
+  font-size: var(--text-sm);
+  line-height: 1.35;
+  color: var(--color-ink-secondary);
+}
+
+.pdp-price-block__colour-dots {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.pdp-price-block__dot-row {
+  display: flex;
+  align-items: center;
+}
+
+.pdp-price-block__dot {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--color-bg-surface);
+  margin-left: -3px;
+}
+
+.pdp-price-block__dot:first-child {
+  margin-left: 0;
+}
+
+.pdp-price-block__dot-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-accent-teal);
+}
+
+.pdp-price-block__rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pdp-price-block__stars {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.pdp-price-block__star--filled {
+  color: #6b7280;
+}
+
+.pdp-price-block__star--empty {
+  color: #d1d5db;
+}
+
+.pdp-price-block__rating-meta {
+  font-size: var(--text-xs);
+  color: var(--color-ink-muted);
+}
+
+.pdp-price-block__price-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.pdp-price-block__price {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--color-ink-primary);
+}
+
+.pdp-price-block__mrp {
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+  text-decoration: line-through;
+}
+
+.pdp-price-block__discount {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-offer-green);
+}
+
+.pdp-price-block__tax {
+  font-size: 11px;
+  color: var(--color-ink-muted);
+}

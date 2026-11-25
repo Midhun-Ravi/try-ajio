@@ -1,43 +1,53 @@
-import { Link } from 'react-router-dom';
+import { FilterBar } from '../components/catalogue/FilterBar';
+import { ListingBottomBar } from '../components/catalogue/ListingBottomBar';
+import { ProductCard } from '../components/catalogue/ProductCard';
+import { useToast } from '../components/ui/Toast';
 import { CATALOGUE_ITEMS } from '../data/catalogue';
 import { COPY } from '../data/copy';
 import { useFocusOnMount } from '../hooks/useFocusOnMount';
-import { computeDiscountPercent, formatInr } from '../lib/format';
-import { productRoute } from '../lib/routes';
-import './screenPlaceholder.css';
+import { selectProduct } from '../state/actions';
+import { useAppDispatch } from '../state/AppProvider';
+import './ListingScreen.css';
 
 export function ListingScreen() {
   const headingRef = useFocusOnMount('listing');
-  const demoItem = CATALOGUE_ITEMS[0];
+  const dispatch = useAppDispatch();
+  const { showToast } = useToast();
 
   return (
-    <section className="screen-placeholder" aria-labelledby="listing-heading">
-      <h1
-        id="listing-heading"
-        ref={headingRef}
-        tabIndex={-1}
-        className="screen-placeholder__heading"
-      >
+    <section className="listing-screen" aria-labelledby="listing-heading">
+      <h1 id="listing-heading" ref={headingRef} tabIndex={-1} className="sr-only">
         {COPY.screens.listing.heading}
       </h1>
 
-      <div className="screen-placeholder__card">
-        <p className="screen-placeholder__note">{COPY.screens.listing.placeholderNote}</p>
-        {demoItem ? (
-          <p className="screen-placeholder__meta">
-            {`${demoItem.brand} · ${formatInr(demoItem.priceInr)} (${String(
-              computeDiscountPercent(demoItem.mrpInr, demoItem.priceInr),
-            )}% off)`}
-          </p>
-        ) : null}
-        <div className="screen-placeholder__actions">
-          {demoItem ? (
-            <Link to={productRoute(demoItem.id)} className="screen-placeholder__link">
-              {COPY.screens.listing.demoProductLinkLabel}
-            </Link>
-          ) : null}
-        </div>
+      <FilterBar
+        onFilterTap={() => {
+          showToast(COPY.demoToasts.filterDemoOnly);
+        }}
+      />
+
+      <p className="listing-screen__demo-note">{COPY.screens.listing.demoBanner}</p>
+
+      <div className="listing-screen__grid">
+        {CATALOGUE_ITEMS.map((item) => (
+          <ProductCard
+            key={item.id}
+            item={item}
+            onSelectDemoProduct={(productId) => {
+              dispatch(selectProduct(productId));
+            }}
+            onNonInteractiveTap={() => {
+              showToast(COPY.demoToasts.nonInteractiveProduct);
+            }}
+          />
+        ))}
       </div>
+
+      <ListingBottomBar
+        onControlTap={() => {
+          showToast(COPY.demoToasts.filterDemoOnly);
+        }}
+      />
     </section>
   );
 }
