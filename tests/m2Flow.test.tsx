@@ -28,7 +28,7 @@ describe('M2 shopping flow: catalogue, PDP, gallery, and TRY entry point', () =>
       expect(screen.getByText(item.brand)).toBeTruthy();
     }
 
-    const demoCard = screen.getByRole('button', { name: /DEMO · NORTHLINE/i });
+    const demoCard = screen.getByRole('button', { name: /NORTHLINE/i });
     await user.click(demoCard);
     expect(screen.getByText(COPY.demoToasts.nonInteractiveProduct)).toBeTruthy();
     expect(
@@ -59,24 +59,25 @@ describe('M2 shopping flow: catalogue, PDP, gallery, and TRY entry point', () =>
     const images = within(gallery).getAllByRole('img');
     expect(images).toHaveLength(3);
 
-    const tabs = within(gallery).getAllByRole('tab');
-    expect(tabs[0]?.getAttribute('aria-selected')).toBe('true');
+    const pagination = within(gallery).getByRole('group', { name: 'Product image pagination' });
+    const dots = within(pagination).getAllByRole('button');
+    expect(dots[0]?.getAttribute('aria-current')).toBe('true');
 
     const nextBtn = within(gallery).getByRole('button', { name: 'Next product image' });
     await user.click(nextBtn);
-    expect(tabs[1]?.getAttribute('aria-selected')).toBe('true');
+    expect(dots[1]?.getAttribute('aria-current')).toBe('true');
 
-    const thirdTab = tabs[2];
-    if (!thirdTab) {
-      throw new Error('Expected third gallery tab');
+    const thirdDot = dots[2];
+    if (!thirdDot) {
+      throw new Error('Expected third gallery dot');
     }
-    await user.click(thirdTab);
-    expect(thirdTab.getAttribute('aria-selected')).toBe('true');
+    await user.click(thirdDot);
+    expect(thirdDot.getAttribute('aria-current')).toBe('true');
     expect(nextBtn.hasAttribute('disabled')).toBe(true);
 
     const prevBtn = within(gallery).getByRole('button', { name: 'Previous product image' });
     await user.click(prevBtn);
-    expect(tabs[1]?.getAttribute('aria-selected')).toBe('true');
+    expect(dots[1]?.getAttribute('aria-current')).toBe('true');
   });
 
   it('navigates from TRY ON ME button to /try/photo while preserving selected product context', async () => {

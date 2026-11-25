@@ -81,36 +81,49 @@ export function CompareSlider({ before, after, initialPosition = 50 }: CompareSl
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
       >
-        <img
-          src={after.src}
-          alt={after.alt}
-          width={after.width}
-          height={after.height}
-          className="compare-slider__img compare-slider__img--after"
-          draggable={false}
-        />
+        <div className="compare-slider__images">
+          <img
+            src={after.src}
+            alt={after.alt}
+            width={after.width}
+            height={after.height}
+            className="compare-slider__img compare-slider__img--after"
+            draggable={false}
+          />
 
-        <img
-          src={before.src}
-          alt={before.alt}
-          width={before.width}
-          height={before.height}
-          className="compare-slider__img compare-slider__img--before"
-          style={{ clipPath: `inset(0 ${String(afterPercent)}% 0 0)` }}
-          draggable={false}
-        />
+          <img
+            src={before.src}
+            alt={before.alt}
+            width={before.width}
+            height={before.height}
+            className="compare-slider__img compare-slider__img--before"
+            style={{ clipPath: `inset(0 ${String(afterPercent)}% 0 0)` }}
+            draggable={false}
+          />
 
-        <SimulatedBadge />
+          <SimulatedBadge />
+        </div>
 
         <div
           className="compare-slider__divider"
           style={{ left: `${String(position)}%` }}
           aria-hidden="true"
+        />
+
+        <span
+          className="compare-slider__handle"
+          style={{
+            left:
+              position <= 0
+                ? '22px'
+                : position >= 100
+                  ? 'calc(100% - 22px)'
+                  : `clamp(22px, ${String(position)}%, calc(100% - 22px))`,
+          }}
+          aria-hidden="true"
         >
-          <span className="compare-slider__handle">
-            <SliderHandleIcon />
-          </span>
-        </div>
+          <SliderHandleIcon />
+        </span>
 
         <input
           type="range"

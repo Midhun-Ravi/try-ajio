@@ -28,20 +28,21 @@
 
 .product-card__tag {
   position: absolute;
-  top: 8px;
-  left: 8px;
-  padding: 2px 6px;
+  top: 6px;
+  left: 6px;
+  padding: 2px 5px;
   border-radius: 2px;
-  background-color: rgba(255, 255, 255, 0.92);
-  color: var(--color-ink-secondary);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  background-color: rgba(255, 255, 255, 0.86);
+  color: var(--color-ink-muted);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
 }
 
 .product-card__tag--active {
-  background-color: var(--color-bg-dark);
-  color: var(--color-ink-inverse);
+  border: 1px solid rgba(26, 26, 26, 0.22);
+  background-color: rgba(255, 255, 255, 0.94);
+  color: var(--color-ink-primary);
 }
 
 .product-card__wishlist-badge {

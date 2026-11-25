@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { COPY } from '../../data/copy';
 import { ROUTES } from '../../lib/routes';
@@ -87,10 +87,11 @@ export function AppShell() {
   const meta = getRouteMeta(location.pathname);
   const activeProduct = selectActiveProduct(state);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (typeof window.scrollTo === 'function') {
       window.scrollTo(0, 0);
     }
+    document.documentElement.scrollTop = 0;
   }, [location.pathname]);
 
   useEffect(() => {

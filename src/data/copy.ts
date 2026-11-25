@@ -40,8 +40,7 @@ export const COPY = {
       topBarTitle: "Men's Shirts",
       topBarSubtitle: '5 Demo Products',
       heading: "Men's Shirts",
-      demoBanner:
-        'Demo catalogue: Tap the BUDA JEANS CO brown shirt to open Product Details and TRY ON ME.',
+      demoBanner: 'Demo catalogue · Interactive product: BUDA JEANS CO',
       filterChips: ['By Tomorrow', 'Category', 'Size & Fit', 'Price'],
       sortByLabel: 'SORT BY',
       sortByValue: 'Relevance',
@@ -82,7 +81,7 @@ export const COPY = {
       topBarTitle: 'Virtual Try-On',
       heading: 'Visualise on a sample model',
       purposeBody:
-        'See how this garment looks on a full upper-body reference before buying. This prototype is simulated and always displays a predefined synthetic sample model.',
+        'Preview how this garment looks on a full upper-body reference before selecting your size.',
       guidelinesHeading: 'Guidelines for the live feature',
       guidelines: [
         { id: 'light', text: 'Bright, even front lighting' },

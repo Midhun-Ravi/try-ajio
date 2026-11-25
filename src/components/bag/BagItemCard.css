@@ -41,6 +41,9 @@
 }
 
 .bag-item-card__name {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target-min);
   font-size: var(--text-xs);
   line-height: 1.35;
   color: var(--color-ink-secondary);

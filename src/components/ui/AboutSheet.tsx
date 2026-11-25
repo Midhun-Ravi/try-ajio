@@ -13,6 +13,7 @@ interface AboutSheetProps {
 
 export function AboutSheet({ open, onClose }: AboutSheetProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
   const titleId = useId();
   const failureHelpId = useId();
   const state = useAppState();
@@ -25,18 +26,29 @@ export function AboutSheet({ open, onClose }: AboutSheetProps) {
       return;
     }
 
-    if (open && !dialog.open) {
-      if (typeof dialog.showModal === 'function') {
-        dialog.showModal();
-      } else {
-        dialog.setAttribute('open', '');
+    if (open) {
+      if (!previousFocusRef.current && document.activeElement instanceof HTMLElement) {
+        previousFocusRef.current = document.activeElement;
       }
-      setResetMessage('');
-    } else if (!open && dialog.open) {
-      if (typeof dialog.close === 'function') {
-        dialog.close();
-      } else {
-        dialog.removeAttribute('open');
+      if (!dialog.open) {
+        if (typeof dialog.showModal === 'function') {
+          dialog.showModal();
+        } else {
+          dialog.setAttribute('open', '');
+        }
+        setResetMessage('');
+      }
+    } else {
+      if (dialog.open) {
+        if (typeof dialog.close === 'function') {
+          dialog.close();
+        } else {
+          dialog.removeAttribute('open');
+        }
+      }
+      if (previousFocusRef.current) {
+        previousFocusRef.current.focus({ preventScroll: true });
+        previousFocusRef.current = null;
       }
     }
   }, [open]);

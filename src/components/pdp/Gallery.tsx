@@ -93,13 +93,12 @@ export function Gallery({ productId, images }: GalleryProps) {
             {`${String(activeIndex + 1)} / ${String(images.length)}`}
           </span>
 
-          <div className="pdp-gallery__dots" role="tablist" aria-label="Select product image">
+          <div className="pdp-gallery__dots" role="group" aria-label="Product image pagination">
             {images.map((image, index) => (
               <button
                 key={image.id}
                 type="button"
-                role="tab"
-                aria-selected={index === activeIndex}
+                aria-current={index === activeIndex ? 'true' : undefined}
                 aria-label={`View image ${String(index + 1)} of ${String(images.length)}`}
                 className={`pdp-gallery__dot ${
                   index === activeIndex ? 'pdp-gallery__dot--active' : ''

@@ -8,22 +8,18 @@ TRY explores adding a **TRY ON ME** virtual try-on flow inside an AJIO-style mob
 
 ## Important Prototype Disclosures
 
-- **Simulated prototype:** No real AI inference runs. All try-on previews are pre-prepared static synthetic `.webp` asset pairs.
-- **Zero personal photo collection:** The prototype does not open a camera or system file picker, does not read user files, and does not upload or store photos.
-- **No external runtime services:** No backend, database, authentication, analytics, or payment processing. All session state lives in memory only.
-- **Unvalidated hypothesis:** Personalised garment visualisation may improve purchase confidence. This prototype does not measure or prove this hypothesis.
+- **Simulated prototype:** No real AI inference runs. All try-on previews are pre-prepared static synthetic `.webp` asset pairs (`3500ms` simulated processing; `2000ms` simulated failure when toggled in Demo Controls).
+- **Zero personal photo collection:** The prototype does not open a camera or system file picker, does not read user files, and does not upload or store photos. Selecting "Upload my photo (Simulated)" opens an informational dialog and continues with the predefined synthetic sample model.
+- **No fit or size prediction:** TRY never recommends a size or claims to verify physical fit, fabric drape, or colour accuracy.
+- **No external runtime services:** No backend, database, authentication, analytics, checkout, or payment processing. All session state lives in memory only; refreshing resets the session.
+- **Unvalidated hypothesis:** Personalised garment visualisation may improve purchase confidence. This prototype does not measure, validate, or prove this hypothesis.
 
-## Current Milestone
+## Implemented Scope (Through Milestone M5)
 
-**Milestone M1 — Application Scaffold & Foundational Architecture**
-
-Implemented in M1:
-- React 18 + Vite + TypeScript strict mode (`noImplicitAny`, `noUncheckedIndexedAccess`, etc.)
-- ESLint (`typescript-eslint`, `react-hooks`, `jsx-a11y`) + Prettier + Vitest + Testing Library
-- AJIO-inspired CSS design tokens (`src/styles/tokens.css`) and centered mobile-first shell (`max-width: 480px`)
-- `AppProvider` (`Context` + pure `useReducer`) with all session actions and selectors
-- Client-side routes and route guards (`react-router-dom`) + Vercel SPA rewrite & CSP headers (`vercel.json`)
-- Accessible placeholder screens, persistent disclosure footer, and `AboutSheet` with Demo Controls
+- **Product Listing (`/`):** 2-column AJIO-style men's shirts catalogue with 5 synthetic products (`BUDA JEANS CO` interactive; 4 demo-only cards with non-intrusive toast feedback), filter chips, and bottom Sort/Category/Filters bar.
+- **Product Details (`/product/:productId`):** Swipeable 3-image gallery (`gallery-01.webp`–`gallery-03.webp`), floating `TRY ON ME` pill bottom-right of the photo, ₹380 / MRP ₹999 / computed 62% off price block, demo offers, colour picker, size availability (`S`–`XL` available, `XXL` out of stock), privacy-safe delivery details, product specs, static reference ratings/opinions, and sticky `Add To Bag` bar.
+- **Virtual Try-On Flow (`/try/photo`, `/try/generating`, `/try/result`):** Photo selection with live-feature guidelines, simulated upload dialog, consent checkbox gating, cancellable simulated generation with Demo Controls failure/retry support, and an interactive Before/After comparison slider (`mouse`, `touch`, `keyboard`, and `Before` / `50 / 50` / `After` presets).
+- **Size Selection & Shopping Bag (`SizeSheet` + `/bag`):** Accessible `<dialog>` size sheet shared across PDP and TRY Result, rapid double-tap protection (`600ms`), intentional re-add quantity increment, `+`/`−` quantity stepper (`[1..10]`), item removal, subtotal/savings summary, live header bag badge, and empty bag state.
 
 ## Local Setup
 
@@ -42,7 +38,8 @@ npm run dev
 | `npm run build` | Type-check and build production bundle to `dist/` |
 | `npm run typecheck` | Run `tsc --noEmit` in strict mode |
 | `npm run lint` | Run ESLint across the codebase |
-| `npm test` | Run Vitest unit, route-guard, and privacy-guard tests |
+| `npm run format:check` | Check Prettier code formatting |
+| `npm test` | Run Vitest unit, integration, route-guard, and privacy-guard tests |
 | `npm run preview` | Preview the production build locally |
 
 ## Folder Structure
@@ -53,22 +50,23 @@ try-ajio/
 ├─ references/         # Local-only AJIO screenshots (git-ignored)
 ├─ src/
 │  ├─ assets/          # Synthetic static .webp assets (catalogue, product, tryon)
-│  ├─ components/      # layout/, ui/, icons/
+│  ├─ components/      # bag/, catalogue/, icons/, layout/, pdp/, size/, tryon/, ui/
 │  ├─ data/            # copy.ts, products.ts, catalogue.ts, sizes.ts, tryonAssets.ts
-│  ├─ hooks/           # useFocusOnMount.ts, useReducedMotion.ts
+│  ├─ hooks/           # useFocusOnMount.ts, useReducedMotion.ts, useSimulatedGeneration.ts
 │  ├─ lib/             # constants.ts, routes.ts, format.ts
-│  ├─ screens/         # Placeholder screens for M1
+│  ├─ screens/         # ListingScreen, ProductScreen, PhotoSelectScreen, GeneratingScreen, ResultScreen, BagScreen, NotFoundScreen
 │  ├─ state/           # AppProvider.tsx, reducer.ts, actions.ts, selectors.ts
 │  ├─ styles/          # reset.css, tokens.css, base.css
 │  └─ types/           # models.ts
-├─ tests/              # Unit, route guard, shell, and static privacy guard tests
-├─ TECH_SPEC.md        # Approved v1.0 technical specification
+├─ tests/              # Unit, route-guard, flow, regression, and privacy-guard tests
+├─ QA_REPORT.md        # Milestone M5 QA, accessibility, and release readiness report
+├─ TECH_SPEC.md        # Technical specification (v1.1)
 └─ vercel.json         # SPA rewrite and security headers
 ```
 
 ## Synthetic Asset Provenance
 
-Existing synthetic `.webp` assets under `src/assets/` (`shirt-01.webp`, `buda-brown-shirt/gallery-01.webp`, `sample-model-01/before.webp`, `after-buda-brown.webp`, `thumb.webp`) are wholly synthetic visuals generated for this portfolio prototype with no real-person likeness and no EXIF metadata. Additional catalogue (`shirt-02`–`shirt-10`) and PDP gallery (`gallery-02`–`gallery-05`) assets are pending for M2.
+All imagery under `src/assets/` (`catalogue/shirt-01.webp`–`shirt-05.webp`, `product/buda-brown-shirt/gallery-01.webp`–`gallery-03.webp`, and `tryon/sample-model-01/{before,after-buda-brown,thumb}.webp`) consists of wholly synthetic `.webp` visuals created for this educational portfolio prototype with no real-person likeness and no EXIF metadata. Original AJIO reference screenshots are stored solely in local `references/` and excluded via `.gitignore`.
 
 ## Live Demo
 

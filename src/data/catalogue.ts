@@ -16,7 +16,7 @@ export const CATALOGUE_ITEMS: readonly CatalogueItem[] = [
     offerPriceInr: 266,
     rating: 3.3,
     ratingCount: 86,
-    tagLabel: 'TRY READY',
+    tagLabel: 'TRY ON',
     image: {
       id: 'catalogue-shirt-01',
       src: shirt01,
@@ -28,13 +28,13 @@ export const CATALOGUE_ITEMS: readonly CatalogueItem[] = [
   },
   {
     id: 'demo-navy-shirt',
-    brand: 'DEMO · NORTHLINE',
+    brand: 'NORTHLINE',
     name: 'Men Regular Fit Navy Cotton Shirt',
     priceInr: 572,
     mrpInr: 1499,
     rating: 4.1,
     ratingCount: 42,
-    tagLabel: 'DEMO ONLY',
+    tagLabel: 'Demo',
     image: {
       id: 'catalogue-shirt-02',
       src: shirt02,
@@ -46,13 +46,13 @@ export const CATALOGUE_ITEMS: readonly CatalogueItem[] = [
   },
   {
     id: 'demo-olive-shirt',
-    brand: 'DEMO · VERDANT',
+    brand: 'VERDANT',
     name: 'Men Olive Green Casual Twill Shirt',
     priceInr: 649,
     mrpInr: 1699,
     rating: 4.0,
     ratingCount: 31,
-    tagLabel: 'DEMO ONLY',
+    tagLabel: 'Demo',
     image: {
       id: 'catalogue-shirt-03',
       src: shirt03,
@@ -64,13 +64,13 @@ export const CATALOGUE_ITEMS: readonly CatalogueItem[] = [
   },
   {
     id: 'demo-white-shirt',
-    brand: 'DEMO · LINENCO',
+    brand: 'LINENCO',
     name: 'Men White Textured Linen Shirt',
     priceInr: 799,
     mrpInr: 1999,
     rating: 4.3,
     ratingCount: 64,
-    tagLabel: 'DEMO ONLY',
+    tagLabel: 'Demo',
     image: {
       id: 'catalogue-shirt-04',
       src: shirt04,
@@ -82,13 +82,13 @@ export const CATALOGUE_ITEMS: readonly CatalogueItem[] = [
   },
   {
     id: 'demo-striped-shirt',
-    brand: 'DEMO · COASTAL',
+    brand: 'COASTAL',
     name: 'Men Blue Striped Regular Fit Shirt',
     priceInr: 699,
     mrpInr: 1799,
     rating: 3.9,
     ratingCount: 19,
-    tagLabel: 'DEMO ONLY',
+    tagLabel: 'Demo',
     image: {
       id: 'catalogue-shirt-05',
       src: shirt05,

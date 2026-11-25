@@ -1,6 +1,6 @@
-# TRY — Technical Specification (v1.0, revised for Product Owner sign-off)
+# TRY — Technical Specification (v1.1)
 
-**Project / repo:** `try-ajio` · **Status:** Revised; awaiting final sign-off · **Implementer:** Google Antigravity · **Reviewer:** ChatGPT (revision); Claude (later independent review)
+**Project / repo:** `try-ajio` · **Status:** Implemented through M5 (awaiting PO sign-off for M6 release) · **Implementer:** Google Antigravity · **Reviewer:** ChatGPT (Product Owner); Claude (independent technical review)
 
 **Legend**
 - **[C]** Confirmed requirement (from the approved brief).
@@ -597,4 +597,14 @@ The prototype is **done** when all of the following are true:
 
 ## Appendix C — Revision log
 
+### v1.1 (2026-11-25 — M1–M5 Implementation Sync)
+Approved scope updates incorporated across Milestones M1–M5:
+- **Catalogue scope:** Five synthetic shirt products (`shirt-01.webp`–`shirt-05.webp`); the sixth catalogue photograph is no longer required.
+- **PDP gallery scope:** Three synthetic product photographs (`gallery-01.webp`–`gallery-03.webp`, `810×1080`, 3:4 aspect ratio); `sample-model-01` before/after images are `810×1080` (3:4) and `thumb.webp` is `300×400` (3:4).
+- **Shared `SizeSheet`:** Mounted in `AppShell` as a native `<dialog>` so it opens over both `ProductScreen` (missing size on Add To Bag) and `ResultScreen` (`Select Size`), restoring focus to the originating trigger on dismissal.
+- **Shopping Bag enhancements:** Added `BagItem.id` (`productId__colourId__size`), `quantity` (`[1..10]`), `+`/`−` quantity adjustment, item removal, subtotal/MRP/savings summary, and a `600ms` rapid-tap duplicate guard while allowing intentional re-additions.
+- **Simulated generation timing:** `3500ms` (`GENERATION_MS`) on normal run; `2000ms` (`FAILURE_MS`) when Demo Controls failure toggle is enabled.
+- **Session & privacy invariants retained:** All session state remains strictly in memory (`React Context` + `useReducer`, no storage/cookies/persistence); zero real AI inference and zero personal photo collection.
+
+### v1.0 (Baseline)
 Revised from Claude v0.1: standardized references folder; removed offline guarantee; synthetic assets and rights safeguards; corrected routing and reducer purity; local-first milestones; no invented reviews; explicit QA limitations. No implementation or testing has occurred.
