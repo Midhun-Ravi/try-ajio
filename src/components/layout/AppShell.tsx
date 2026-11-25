@@ -74,16 +74,26 @@ function getRouteMeta(pathname: string): RouteMeta {
   };
 }
 
+function isFocusSizeState(value: unknown): boolean {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'focusSize' in value &&
+    (value as { focusSize?: unknown }).focusSize === true
+  );
+}
+
 export function AppShell() {
-  const { pathname } = useLocation();
+  const location = useLocation();
   const [aboutOpen, setAboutOpen] = useState(false);
-  const meta = getRouteMeta(pathname);
+  const meta = getRouteMeta(location.pathname);
+  const focusSize = isFocusSizeState(location.state);
 
   useEffect(() => {
-    if (typeof window.scrollTo === 'function') {
+    if (!focusSize && typeof window.scrollTo === 'function') {
       window.scrollTo(0, 0);
     }
-  }, [pathname]);
+  }, [location.pathname, focusSize]);
 
   return (
     <ToastProvider>

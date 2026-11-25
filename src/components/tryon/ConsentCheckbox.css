@@ -1,0 +1,28 @@
+.consent-checkbox {
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-surface);
+}
+
+.consent-checkbox__label {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-height: var(--touch-target-min);
+  cursor: pointer;
+}
+
+.consent-checkbox__input {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: var(--color-bg-dark);
+}
+
+.consent-checkbox__text {
+  font-size: var(--text-xs);
+  line-height: 1.45;
+  color: var(--color-ink-primary);
+}

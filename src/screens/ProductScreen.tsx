@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { ColourPicker } from '../components/pdp/ColourPicker';
 import { DeliveryInfo } from '../components/pdp/DeliveryInfo';
 import { Gallery } from '../components/pdp/Gallery';
@@ -25,14 +25,27 @@ export function ProductScreen() {
   const state = useAppState();
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
+  const location = useLocation();
   const { showToast } = useToast();
   const headingRef = useFocusOnMount(`product-${productId ?? ''}`);
+  const focusSize = Boolean((location.state as { focusSize?: boolean } | null)?.focusSize);
 
   useEffect(() => {
     if (product && state.selectedProductId !== product.id) {
       dispatch(selectProduct(product.id));
     }
   }, [dispatch, product, state.selectedProductId]);
+
+  useEffect(() => {
+    if (product && focusSize) {
+      const sizeSection = document.getElementById('pdp-size-section');
+      const sizeHeading = document.getElementById('pdp-size-heading');
+      if (sizeSection && typeof sizeSection.scrollIntoView === 'function') {
+        sizeSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      sizeHeading?.focus({ preventScroll: true });
+    }
+  }, [product, focusSize]);
 
   if (!product) {
     return <NotFoundScreen />;

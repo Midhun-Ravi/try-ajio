@@ -1,0 +1,44 @@
+.product-context-strip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-subtle);
+}
+
+.product-context-strip__thumb {
+  width: 42px;
+  height: 56px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  flex-shrink: 0;
+  background-color: var(--color-bg-muted);
+}
+
+.product-context-strip__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.product-context-strip__brand {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-ink-primary);
+}
+
+.product-context-strip__name {
+  font-size: var(--text-xs);
+  color: var(--color-ink-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.product-context-strip__colour {
+  font-size: 11px;
+  color: var(--color-ink-muted);
+}

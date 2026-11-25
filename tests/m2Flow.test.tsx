@@ -92,7 +92,7 @@ describe('M2 shopping flow: catalogue, PDP, gallery, and TRY entry point', () =>
       screen.getByRole('heading', { level: 1, name: COPY.screens.photoSelect.heading }),
     ).toBeTruthy();
 
-    const backLink = screen.getByRole('link', { name: COPY.app.backAriaLabel });
+    const backLink = screen.getByRole('link', { name: COPY.screens.photoSelect.backToProductCta });
     expect(backLink.getAttribute('href')).toBe(`/product/${BUDA_BROWN_SHIRT.id}`);
   });
 

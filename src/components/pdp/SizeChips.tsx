@@ -20,7 +20,7 @@ export function SizeChips({
   return (
     <section id="pdp-size-section" className="pdp-sizes" aria-labelledby="pdp-size-heading">
       <div className="pdp-sizes__header">
-        <h2 id="pdp-size-heading" className="pdp-sizes__title">
+        <h2 id="pdp-size-heading" tabIndex={-1} className="pdp-sizes__title">
           {COPY.screens.product.sizeHeading}
         </h2>
         <button type="button" className="pdp-sizes__chart-btn" onClick={onSizeChartTap}>

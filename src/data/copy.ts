@@ -79,34 +79,64 @@ export const COPY = {
       bagCta: 'View bag',
     },
     photoSelect: {
-      topBarTitle: 'Try It On',
-      heading: 'Try it on yourself',
+      topBarTitle: 'Virtual Try-On',
+      heading: 'Visualise on a sample model',
+      purposeBody:
+        'See how this garment looks on a full upper-body reference before buying. This prototype is simulated and always displays a predefined synthetic sample model.',
+      guidelinesHeading: 'Guidelines for the live feature',
+      guidelines: [
+        { id: 'light', text: 'Bright, even front lighting' },
+        { id: 'pose', text: 'Upper body facing forward' },
+        { id: 'bg', text: 'Plain, uncluttered background' },
+        { id: 'fit', text: 'Fitted clothing, one person only' },
+      ],
+      optionsHeading: 'Choose a photo option',
+      sampleOptionTitle: 'Use sample photo',
+      sampleOptionSubtitle: 'Predefined synthetic model (recommended for demo)',
+      sampleOptionSelectedNote: 'Selected: Predefined sample model',
+      uploadOptionTitle: 'Upload my photo (Simulated)',
+      uploadOptionSubtitle: 'Preview how photo selection would work without collecting any file',
+      uploadOptionSelectedNote: 'Simulated selection · Using predefined sample model',
+      uploadSheetTitle: 'Photo upload is simulated',
+      uploadSheetBody:
+        'In a live product you would choose a photo from your device or camera here. This prototype does not open your camera or file picker and never collects or reads any personal photo.',
+      uploadSheetSampleNote:
+        'Continuing uses the predefined synthetic sample model so you can test the rest of the journey safely.',
+      uploadSheetContinueCta: 'Continue with sample photo',
       simulatedBanner:
-        'This is a simulated prototype. No real AI is used and no photo is collected.',
+        'Simulated prototype: No real AI inference runs, no photo is collected, and results show the synthetic sample model rather than you.',
       consentLabel:
-        'I understand a visual try-on does not guarantee how the garment will fit in real life.',
-      placeholderNote:
-        'M1 scaffold placeholder for Photo Selection. Photo guidelines, sample option, simulated upload sheet, and consent gating will be implemented in M3.',
+        'I understand this visual try-on is simulated and does not guarantee physical fit, fabric drape, or colour accuracy.',
       continueCta: 'Show sample try-on',
+      disabledReason: 'Select a photo option and tick the acknowledgement above to continue.',
+      backToProductCta: 'Back to product details',
     },
     generating: {
       topBarTitle: 'Preparing Preview',
       heading: 'Preparing sample preview',
-      subline: 'This is a simulated demo. No AI is running.',
-      failureHeading: "We couldn't prepare the preview (simulated)",
+      subline: 'Simulated preview in progress. No real AI inference is running.',
+      statusSteps: ['Loading sample model and garment…', 'Preparing before & after comparison…'],
       cancelCta: 'Cancel',
-      placeholderNote:
-        'M1 scaffold placeholder for Simulated Generation. Timed processing, cancellation, and failure recovery will be implemented in M3.',
+      failureHeading: "We couldn't prepare the preview (simulated)",
+      failureBody:
+        'This simulated failure state demonstrates how try-on errors would be handled gracefully. Retry to continue with the sample preview.',
+      retryCta: 'Retry preview',
+      chooseAnotherCta: 'Choose another photo',
+      backToProductCta: 'Return to product details',
     },
     result: {
       topBarTitle: 'Try-On Preview',
       heading: 'Simulated try-on result',
-      simulatedBadge: 'Simulated result · Sample model',
-      fitDisclaimer: 'Actual fit, fabric and colour may differ from this simulated image.',
-      chooseAnotherCta: 'Choose another photo',
-      continueSizeCta: 'Continue to size selection',
-      placeholderNote:
-        'M1 scaffold placeholder for Before/After Result. Interactive comparison slider will be implemented in M3.',
+      simulatedBadge: 'Simulated · Sample model',
+      sliderAriaLabel: 'Before and after comparison slider',
+      beforeLabel: 'Before',
+      afterLabel: 'After',
+      splitLabel: '50 / 50',
+      fitDisclaimer:
+        'Simulated preview on a sample model. Actual fit, size, fabric behaviour and colour accuracy may differ in real life.',
+      selectSizeCta: 'Select Size',
+      chooseAnotherCta: 'Try another photo',
+      backToProductCta: 'Return to product details',
     },
     bag: {
       topBarTitle: 'Shopping Bag',
