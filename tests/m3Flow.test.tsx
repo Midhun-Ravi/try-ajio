@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { COPY } from '../src/data/copy';
-import { BUDA_BROWN_SHIRT } from '../src/data/products';
+import { MORROW_BROWN_SHIRT } from '../src/data/products';
 import { FAILURE_MS, GENERATION_MS } from '../src/lib/constants';
 import { AppRoutes } from '../src/router';
 import { AppProvider } from '../src/state/AppProvider';
@@ -22,7 +22,7 @@ function renderAt(route: string, initialState: AppState = initialAppState) {
 
 const productSelectedState: AppState = {
   ...initialAppState,
-  selectedProductId: BUDA_BROWN_SHIRT.id,
+  selectedProductId: MORROW_BROWN_SHIRT.id,
   selectedColourId: 'brown',
 };
 
@@ -216,6 +216,6 @@ describe('M3 virtual try-on journey', () => {
     expect(
       screen.getByRole('heading', { level: 1, name: COPY.screens.photoSelect.heading }),
     ).toBeTruthy();
-    expect(screen.getByText(BUDA_BROWN_SHIRT.brand)).toBeTruthy();
+    expect(screen.getByText(MORROW_BROWN_SHIRT.brand)).toBeTruthy();
   });
 });

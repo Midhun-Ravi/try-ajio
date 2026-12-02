@@ -16,7 +16,7 @@ TRY explores adding a **TRY ON ME** virtual try-on flow inside a typical mobile 
 
 ## Implemented Scope (Through Milestone M5)
 
-- **Product Listing (`/`):** 2-column men's shirts catalogue with 5 synthetic products (`BUDA JEANS CO` interactive; 4 demo-only cards with non-intrusive toast feedback), filter chips, and bottom Sort/Category/Filters bar.
+- **Product Listing (`/`):** 2-column men's shirts catalogue with 5 synthetic products (`MORROW WEAVE` interactive; 4 demo-only cards with non-intrusive toast feedback), filter chips, and bottom Sort/Category/Filters bar.
 - **Product Details (`/product/:productId`):** Swipeable 3-image gallery (`gallery-01.webp`–`gallery-03.webp`), floating `TRY ON ME` pill bottom-right of the photo, ₹380 / MRP ₹999 / computed 62% off price block, demo offers, colour picker, size availability (`S`–`XL` available, `XXL` out of stock), privacy-safe delivery details, product specs, static reference ratings/opinions, and sticky `Add To Bag` bar.
 - **Virtual Try-On Flow (`/try/photo`, `/try/generating`, `/try/result`):** Photo selection with live-feature guidelines, simulated upload dialog, consent checkbox gating, cancellable simulated generation with Demo Controls failure/retry support, and an interactive Before/After comparison slider (`mouse`, `touch`, `keyboard`, and `Before` / `50 / 50` / `After` presets).
 - **Size Selection & Shopping Bag (`SizeSheet` + `/bag`):** Accessible `<dialog>` size sheet shared across PDP and TRY Result, rapid double-tap protection (`600ms`), intentional re-add quantity increment, `+`/`−` quantity stepper (`[1..10]`), item removal, subtotal/savings summary, live header bag badge, and empty bag state.
@@ -66,7 +66,7 @@ try-vto/
 
 ## Synthetic Asset Provenance
 
-All imagery under `src/assets/` (`catalogue/shirt-01.webp`–`shirt-05.webp`, `product/buda-brown-shirt/gallery-01.webp`–`gallery-03.webp`, and `tryon/sample-model-01/{before,after-buda-brown,thumb}.webp`) consists of wholly synthetic `.webp` visuals created for this educational portfolio prototype with no real-person likeness and no EXIF metadata. Original reference screenshots are stored solely in local `references/` and excluded via `.gitignore`.
+All imagery under `src/assets/` (`catalogue/shirt-01.webp`–`shirt-05.webp`, `product/morrow-brown-shirt/gallery-01.webp`–`gallery-03.webp`, and `tryon/sample-model-01/{before,after-morrow-brown,thumb}.webp`) consists of wholly synthetic `.webp` visuals created for this educational portfolio prototype with no real-person likeness and no EXIF metadata. Original reference screenshots are stored solely in local `references/` and excluded via `.gitignore`.
 
 ## Live Demo
 

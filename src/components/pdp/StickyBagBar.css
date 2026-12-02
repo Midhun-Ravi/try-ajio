@@ -44,5 +44,5 @@
 }
 
 .sticky-bag-bar__cta:hover {
-  background-color: #2f2f33;
+  background-color: var(--color-bg-dark-hover);
 }

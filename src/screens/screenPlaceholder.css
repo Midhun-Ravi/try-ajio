@@ -61,7 +61,7 @@
 
 .screen-placeholder__notice {
   padding: var(--space-3);
-  border-left: 3px solid var(--color-accent-teal);
+  border-left: 3px solid var(--color-accent);
   border-radius: var(--radius-sm);
   background-color: var(--color-bg-surface);
   font-size: var(--text-xs);

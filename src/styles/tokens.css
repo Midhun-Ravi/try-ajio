@@ -1,27 +1,28 @@
 :root {
-  /* Neutral e-commerce palette (WCAG AA checked) */
-  --color-bg-outer: #f2f3f5;
+  /* TRY identity: deep indigo + violet accent on a soft lavender canvas (WCAG AA checked) */
+  --color-bg-outer: #efedf7;
   --color-bg-surface: #ffffff;
-  --color-bg-subtle: #f5f7f9;
-  --color-bg-muted: #f3f4f6;
-  --color-bg-dark: #1c1c1e;
+  --color-bg-subtle: #f7f6fc;
+  --color-bg-muted: #f1eff8;
+  --color-bg-dark: #2e2a5c;
+  --color-bg-dark-hover: #403a7a;
 
   --color-ink-primary: #1a1a1a;
   --color-ink-secondary: #5c5f66;
   --color-ink-muted: #5f636b;
   --color-ink-inverse: #ffffff;
 
-  --color-accent-teal: #136b8c;
-  --color-accent-navy: #1e4b73;
+  --color-accent: #5b3fd1;
+  --color-accent-strong: #3d2a9e;
   --color-offer-green: #16794c;
   --color-danger: #b42318;
   --color-danger-bg: #fef3f2;
   --color-warning-bg: #fffaeb;
   --color-warning-border: #f79009;
 
-  --color-border: #e5e7eb;
-  --color-border-strong: #c7cbd1;
-  --color-focus-ring: #136b8c;
+  --color-border: #e4e1f0;
+  --color-border-strong: #c6c1dc;
+  --color-focus-ring: #5b3fd1;
 
   /* Typography */
   --font-sans:

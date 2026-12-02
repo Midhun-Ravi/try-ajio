@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import { CompareSlider } from '../src/components/tryon/CompareSlider';
 import { COPY } from '../src/data/copy';
-import { BUDA_BROWN_SHIRT } from '../src/data/products';
+import { MORROW_BROWN_SHIRT } from '../src/data/products';
 import { SAMPLE_MODEL_TRYON_ASSET } from '../src/data/tryonAssets';
 import { AppRoutes } from '../src/router';
 import { AppProvider } from '../src/state/AppProvider';
@@ -24,7 +24,7 @@ function renderFlow(initialRoute = '/', initialState: AppState = initialAppState
 describe('M5 regression checks', () => {
   it('completes standard shopping journey without TRY: PDP -> Select Size -> Add To Bag', async () => {
     const user = userEvent.setup();
-    renderFlow(`/product/${BUDA_BROWN_SHIRT.id}`);
+    renderFlow(`/product/${MORROW_BROWN_SHIRT.id}`);
 
     const sBtn = screen.getByRole('button', { name: 'S' });
     await user.click(sBtn);
@@ -44,8 +44,8 @@ describe('M5 regression checks', () => {
       demo: { simulateFailureNextRun: true },
       bag: [
         {
-          id: `${BUDA_BROWN_SHIRT.id}__brown__M`,
-          productId: BUDA_BROWN_SHIRT.id,
+          id: `${MORROW_BROWN_SHIRT.id}__brown__M`,
+          productId: MORROW_BROWN_SHIRT.id,
           colourId: 'brown',
           size: 'M',
           priceInr: 380,

@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import { CATALOGUE_ITEMS } from '../src/data/catalogue';
 import { COPY } from '../src/data/copy';
-import { BUDA_BROWN_SHIRT } from '../src/data/products';
+import { MORROW_BROWN_SHIRT } from '../src/data/products';
 import { AppRoutes } from '../src/router';
 import { AppProvider } from '../src/state/AppProvider';
 import { initialAppState } from '../src/state/reducer';
@@ -20,7 +20,7 @@ function renderFlow(initialRoute = '/') {
 }
 
 describe('M2 shopping flow: catalogue, PDP, gallery, and TRY entry point', () => {
-  it('renders 5 catalogue products, shows demo toast for non-interactive items, and navigates to BUDA PDP', async () => {
+  it('renders 5 catalogue products, shows demo toast for non-interactive items, and navigates to MORROW PDP', async () => {
     const user = userEvent.setup();
     renderFlow('/');
 
@@ -35,13 +35,13 @@ describe('M2 shopping flow: catalogue, PDP, gallery, and TRY entry point', () =>
       screen.getByRole('heading', { level: 1, name: COPY.screens.listing.heading }),
     ).toBeTruthy();
 
-    const budaLink = screen.getByRole('link', { name: /BUDA JEANS CO/i });
-    await user.click(budaLink);
+    const morrowLink = screen.getByRole('link', { name: /MORROW WEAVE/i });
+    await user.click(morrowLink);
 
     expect(
       screen.getByRole('heading', {
         level: 1,
-        name: `${BUDA_BROWN_SHIRT.brand} ${BUDA_BROWN_SHIRT.name}`,
+        name: `${MORROW_BROWN_SHIRT.brand} ${MORROW_BROWN_SHIRT.name}`,
       }),
     ).toBeTruthy();
     expect(screen.getByText('₹380')).toBeTruthy();
@@ -53,7 +53,7 @@ describe('M2 shopping flow: catalogue, PDP, gallery, and TRY entry point', () =>
 
   it('navigates across all 3 gallery images via next/previous controls and dots', async () => {
     const user = userEvent.setup();
-    renderFlow(`/product/${BUDA_BROWN_SHIRT.id}`);
+    renderFlow(`/product/${MORROW_BROWN_SHIRT.id}`);
 
     const gallery = screen.getByRole('region', { name: 'Product gallery' });
     const images = within(gallery).getAllByRole('img');
@@ -84,7 +84,7 @@ describe('M2 shopping flow: catalogue, PDP, gallery, and TRY entry point', () =>
     const user = userEvent.setup();
     renderFlow('/');
 
-    await user.click(screen.getByRole('link', { name: /BUDA JEANS CO/i }));
+    await user.click(screen.getByRole('link', { name: /MORROW WEAVE/i }));
 
     const tryOnBtn = screen.getByRole('button', { name: COPY.screens.product.tryOnAriaLabel });
     await user.click(tryOnBtn);
@@ -94,12 +94,12 @@ describe('M2 shopping flow: catalogue, PDP, gallery, and TRY entry point', () =>
     ).toBeTruthy();
 
     const backLink = screen.getByRole('link', { name: COPY.screens.photoSelect.backToProductCta });
-    expect(backLink.getAttribute('href')).toBe(`/product/${BUDA_BROWN_SHIRT.id}`);
+    expect(backLink.getAttribute('href')).toBe(`/product/${MORROW_BROWN_SHIRT.id}`);
   });
 
   it('enforces size selection via SizeSheet before Add To Bag and keeps XXL non-selectable', async () => {
     const user = userEvent.setup();
-    renderFlow(`/product/${BUDA_BROWN_SHIRT.id}`);
+    renderFlow(`/product/${MORROW_BROWN_SHIRT.id}`);
 
     const addBtn = screen.getByRole('button', { name: COPY.screens.product.addToBagCta });
     await user.click(addBtn);

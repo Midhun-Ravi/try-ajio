@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import { COPY } from '../src/data/copy';
-import { BUDA_BROWN_SHIRT } from '../src/data/products';
+import { MORROW_BROWN_SHIRT } from '../src/data/products';
 import { DEMO_PRODUCT_ID } from '../src/lib/constants';
 import { AppRoutes } from '../src/router';
 import { AppProvider } from '../src/state/AppProvider';
@@ -35,7 +35,7 @@ describe('AppRoutes and route guards', () => {
     expect(
       screen.getByRole('heading', {
         level: 1,
-        name: `${BUDA_BROWN_SHIRT.brand} ${BUDA_BROWN_SHIRT.name}`,
+        name: `${MORROW_BROWN_SHIRT.brand} ${MORROW_BROWN_SHIRT.name}`,
       }),
     ).toBeTruthy();
 
@@ -92,7 +92,7 @@ describe('AppRoutes and route guards', () => {
     expect(
       screen.getByRole('heading', {
         level: 1,
-        name: `${BUDA_BROWN_SHIRT.brand} ${BUDA_BROWN_SHIRT.name}`,
+        name: `${MORROW_BROWN_SHIRT.brand} ${MORROW_BROWN_SHIRT.name}`,
       }),
     ).toBeTruthy();
   });

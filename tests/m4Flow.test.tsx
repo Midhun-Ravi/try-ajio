@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { COPY } from '../src/data/copy';
-import { BUDA_BROWN_SHIRT } from '../src/data/products';
+import { MORROW_BROWN_SHIRT } from '../src/data/products';
 import { GENERATION_MS } from '../src/lib/constants';
 import { AppRoutes } from '../src/router';
 import { AppProvider } from '../src/state/AppProvider';
@@ -22,7 +22,7 @@ function renderFlow(initialRoute = '/', initialState: AppState = initialAppState
 
 const resultReadyState: AppState = {
   ...initialAppState,
-  selectedProductId: BUDA_BROWN_SHIRT.id,
+  selectedProductId: MORROW_BROWN_SHIRT.id,
   selectedColourId: 'brown',
   tryOn: {
     photoSource: 'sample',
@@ -45,7 +45,7 @@ describe('M4 size selection sheet and shopping bag', () => {
     await user.click(selectSizeBtn);
 
     const dialog = screen.getByRole('dialog', { name: COPY.screens.sizeSheet.title });
-    expect(within(dialog).getByText(BUDA_BROWN_SHIRT.brand)).toBeTruthy();
+    expect(within(dialog).getByText(MORROW_BROWN_SHIRT.brand)).toBeTruthy();
     expect(within(dialog).getByText('₹380')).toBeTruthy();
     expect(within(dialog).getByText(COPY.screens.sizeSheet.helperNote)).toBeTruthy();
     expect(within(dialog).queryByText(/recommended/i)).toBeNull();
@@ -66,7 +66,7 @@ describe('M4 size selection sheet and shopping bag', () => {
 
   it('requires valid size in SizeSheet when opened from PDP Add To Bag and adds item to Bag', async () => {
     const user = userEvent.setup();
-    renderFlow(`/product/${BUDA_BROWN_SHIRT.id}`);
+    renderFlow(`/product/${MORROW_BROWN_SHIRT.id}`);
 
     const pdpAddBtn = screen.getByRole('button', { name: COPY.screens.product.addToBagCta });
     await user.click(pdpAddBtn);
@@ -98,8 +98,8 @@ describe('M4 size selection sheet and shopping bag', () => {
       ...initialAppState,
       bag: [
         {
-          id: `${BUDA_BROWN_SHIRT.id}__brown__M`,
-          productId: BUDA_BROWN_SHIRT.id,
+          id: `${MORROW_BROWN_SHIRT.id}__brown__M`,
+          productId: MORROW_BROWN_SHIRT.id,
           colourId: 'brown',
           size: 'M',
           priceInr: 380,
@@ -141,7 +141,7 @@ describe('M4 size selection sheet and shopping bag', () => {
     vi.useFakeTimers();
     renderFlow('/');
 
-    fireEvent.click(screen.getByRole('link', { name: /BUDA JEANS CO/i }));
+    fireEvent.click(screen.getByRole('link', { name: /MORROW WEAVE/i }));
     fireEvent.click(screen.getByRole('button', { name: COPY.screens.product.tryOnAriaLabel }));
 
     fireEvent.click(

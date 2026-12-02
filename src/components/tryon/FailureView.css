@@ -53,5 +53,5 @@
   min-height: var(--touch-target-min);
   font-size: var(--text-sm);
   font-weight: 600;
-  color: var(--color-accent-teal);
+  color: var(--color-accent);
 }

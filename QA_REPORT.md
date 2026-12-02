@@ -4,7 +4,7 @@
 **Baseline Specification:** `TECH_SPEC.md` v1.1
 **Production URL:** https://try-ajio.vercel.app
 
-> Note (2 Dec 2026): the project was renamed from `try-ajio` to `try-vto` after this audit. URLs below are the original audited deployment and are kept as a historical record.
+> Note (2 Dec 2026): the project was renamed from `try-ajio` to `try-vto` after this audit. The demo brand was also changed from `BUDA JEANS CO` to the invented `MORROW WEAVE` (paths now `/product/morrow-brown-shirt`), and the colour palette was replaced with an original TRY identity. URLs, brand names and paths below describe the original audited deployment and are kept as a historical record.
 
 **Scope:** End-to-end QA, accessibility review, visual refinement, and M6.4 final production verification
 

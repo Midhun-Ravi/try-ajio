@@ -18,7 +18,7 @@
 | D3 | Result always shows the **sample model**, labelled "Sample model" and "Simulated". | Yes |
 | D4 | One routing dependency: `react-router-dom`. No other runtime dependencies. | Yes |
 | D5 | On desktop the app renders in a **centered phone-width shell** (max 480px). | Yes |
-| D6 | Only the BUDA JEANS CO product is tappable on the listing; other cards show a small "Demo only" toast. | Yes |
+| D6 | Only the MORROW WEAVE product is tappable on the listing; other cards show a small "Demo only" toast. | Yes |
 | D7 | Failure state is triggered by a **discreet "Demo controls" toggle** (not random). | Yes |
 | D8 | Other colour swatches are displayed but non-interactive (only Brown has assets). | Yes |
 | D9 | No analytics of any kind. | Yes |
@@ -94,8 +94,8 @@ try-vto/
 ├─ src/
 │  ├─ assets/
 │  │  ├─ catalogue/            # shirt-01.webp ... shirt-10.webp
-│  │  ├─ product/buda-brown-shirt/   # gallery-01.webp ... gallery-05.webp
-│  │  ├─ tryon/sample-model-01/      # before.webp, after-buda-brown.webp, thumb.webp
+│  │  ├─ product/morrow-brown-shirt/   # gallery-01.webp ... gallery-05.webp
+│  │  ├─ tryon/sample-model-01/      # before.webp, after-morrow-brown.webp, thumb.webp
 │  │  └─ icons/                # inline-SVG React components live in components/icons
 │  ├─ components/
 │  │  ├─ layout/               # AppShell, TopBar, DisclosureFooter, BottomNav
@@ -215,8 +215,8 @@ export interface RatingsSummary {
 }
 
 export interface Product {
-  id: string;             // 'buda-brown-shirt'
-  brand: string;          // 'BUDA JEANS CO'
+  id: string;             // 'morrow-brown-shirt'
+  brand: string;          // 'MORROW WEAVE'
   name: string;           // 'Men Regular Fit Shirt with Spread Collar'
   colourId: string;
   colours: ColourOption[];
@@ -236,11 +236,11 @@ export interface CatalogueItem {
   priceInr: number;
   mrpInr: number;
   image: ProductImage;
-  isDemoProduct: boolean; // true only for BUDA
+  isDemoProduct: boolean; // true only for MORROW
 }
 
 export interface TryOnAsset {
-  id: string;             // 'sample-model-01__buda-brown'
+  id: string;             // 'sample-model-01__morrow-brown'
   modelLabel: string;     // 'Sample model'
   before: ProductImage;
   after: ProductImage;
@@ -310,13 +310,13 @@ Rules:
 
 | Dataset | Requirement |
 |---------|-------------|
-| Demo product | Brand `BUDA JEANS CO`, name `Men Regular Fit Shirt with Spread Collar`, colour Brown, price ₹380, MRP ₹999. [C] |
+| Demo product | Brand `MORROW WEAVE`, name `Men Regular Fit Shirt with Spread Collar`, colour Brown, price ₹380, MRP ₹999. [C] |
 | Discount % | **Computed** from price and MRP (`Math.round((999-380)/999*100)` = 62%), never hardcoded. Label it "Demo price" in the About sheet. [P] |
 | Sizes | S, M, L, XL, XXL; **at least one unavailable** (XXL per reference; S–XL available) so the unavailable state is demonstrable. Availability is static reference data, not live inventory. [P] |
 | Colours | Brown (interactive) plus 2–3 display-only swatches. [P] |
 | Product info | Short, generic rows (fit, collar, sleeve, fabric) taken from the screenshot you supply. Do not invent fabric composition; copy from the screenshot or write "Demo content". [P] |
 | Ratings/reviews | Copy only legible values from the screenshot; omit unknown values; mark `isDemoData`. No fabricated named reviewers. Use only accurately transcribed anonymised snippets from screenshots, or omit written reviews if rights or accuracy are uncertain. [P] |
-| Catalogue | 8–10 shirt cards (even number for the 2-column grid), reference values where legible; otherwise clearly labelled fictional demo entries. Only BUDA is `isDemoProduct`. [P] |
+| Catalogue | 8–10 shirt cards (even number for the 2-column grid), reference values where legible; otherwise clearly labelled fictional demo entries. Only MORROW is `isDemoProduct`. [P] |
 | Copy | All disclosures, guidelines, errors, and consent text in `data/copy.ts`. |
 
 ## 11. Photographic asset requirements and naming conventions [P]
@@ -333,9 +333,9 @@ This is the **critical-path workstream** (see §20, R1).
 | File | Purpose |
 |------|---------|
 | `catalogue/shirt-01.webp` … `shirt-10.webp` | Listing cards |
-| `product/buda-brown-shirt/gallery-01.webp` … `-05.webp` | PDP gallery (`gallery-01` is the hero) |
+| `product/morrow-brown-shirt/gallery-01.webp` … `-05.webp` | PDP gallery (`gallery-01` is the hero) |
 | `tryon/sample-model-01/before.webp` | Sample person, neutral plain top |
-| `tryon/sample-model-01/after-buda-brown.webp` | Same person wearing the brown shirt |
+| `tryon/sample-model-01/after-morrow-brown.webp` | Same person wearing the brown shirt |
 | `tryon/sample-model-01/thumb.webp` | Photo-option card thumbnail |
 
 **Asset production protocol**
@@ -350,7 +350,7 @@ This is the **critical-path workstream** (see §20, R1).
 - Top bar: e-commerce-style header (back, title "Men's Shirts" or as per screenshot, wishlist, bag icon with count from state).
 - Filter/sort row per screenshot (visual only, non-functional; show a "Demo only" toast on tap).
 - 2-column grid, 8–10 `ProductCard`s: image, brand, name, price, MRP struck through, discount %.
-- BUDA card is a `<a>`/`<Link>` to `/product/buda-brown-shirt`. Other cards are `<button>` elements that show a toast "This is a demo. Only one product is interactive." [D6]
+- MORROW card is a `<a>`/`<Link>` to `/product/morrow-brown-shirt`. Other cards are `<button>` elements that show a toast "This is a demo. Only one product is interactive." [D6]
 - Sticky bottom nav only if present in the screenshot and only if it doesn't collide with the disclosure footer (§8 of the brief).
 
 ### Screen 2 — PDP (`/product/:productId`)
@@ -456,7 +456,7 @@ Format: Given / When / Then, abbreviated.
 
 | ID | Criterion |
 |----|-----------|
-| AC-1 | Listing shows a 2-column grid at 360–430px; tapping the BUDA card opens its PDP; tapping any other card shows a toast and does not navigate. |
+| AC-1 | Listing shows a 2-column grid at 360–430px; tapping the MORROW card opens its PDP; tapping any other card shows a toast and does not navigate. |
 | AC-2 | PDP displays brand, name, ₹380, struck ₹999, a computed discount (62%), colours, sizes, product info, ratings; sticky Add To Bag never overlaps content at the bottom of scroll. |
 | AC-3 | TRY ON ME is visible near the bottom-right of the photo on every gallery image at 320, 360, 390, 430px, does not overlap the pagination dots, and is at least 44px high. |
 | AC-4 | Add To Bag with no size selected opens the size sheet with a message and adds nothing to the bag. |

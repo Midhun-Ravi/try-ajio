@@ -1,13 +1,13 @@
-import gallery01 from '../assets/product/buda-brown-shirt/gallery-01.webp';
-import gallery02 from '../assets/product/buda-brown-shirt/gallery-02.webp';
-import gallery03 from '../assets/product/buda-brown-shirt/gallery-03.webp';
+import gallery01 from '../assets/product/morrow-brown-shirt/gallery-01.webp';
+import gallery02 from '../assets/product/morrow-brown-shirt/gallery-02.webp';
+import gallery03 from '../assets/product/morrow-brown-shirt/gallery-03.webp';
 import { DEFAULT_TRYON_ASSET_ID, DEMO_PRODUCT_ID } from '../lib/constants';
 import type { Product } from '../types/models';
-import { BUDA_SHIRT_SIZES } from './sizes';
+import { MORROW_SHIRT_SIZES } from './sizes';
 
-export const BUDA_BROWN_SHIRT: Product = {
+export const MORROW_BROWN_SHIRT: Product = {
   id: DEMO_PRODUCT_ID,
-  brand: 'BUDA JEANS CO',
+  brand: 'MORROW WEAVE',
   name: 'Men Regular Fit Shirt with Spread Collar',
   colourId: 'brown',
   colours: [
@@ -28,28 +28,28 @@ export const BUDA_BROWN_SHIRT: Product = {
   couponCode: 'NEW30',
   images: [
     {
-      id: 'buda-brown-01',
+      id: 'morrow-brown-01',
       src: gallery01,
-      alt: 'BUDA JEANS CO brown regular fit shirt front view on model',
+      alt: 'MORROW WEAVE brown regular fit shirt front view on model',
       width: 810,
       height: 1080,
     },
     {
-      id: 'buda-brown-02',
+      id: 'morrow-brown-02',
       src: gallery02,
-      alt: 'BUDA JEANS CO brown regular fit shirt side profile view on model',
+      alt: 'MORROW WEAVE brown regular fit shirt side profile view on model',
       width: 810,
       height: 1080,
     },
     {
-      id: 'buda-brown-03',
+      id: 'morrow-brown-03',
       src: gallery03,
-      alt: 'BUDA JEANS CO brown regular fit shirt rear view on model',
+      alt: 'MORROW WEAVE brown regular fit shirt rear view on model',
       width: 810,
       height: 1080,
     },
   ],
-  sizes: [...BUDA_SHIRT_SIZES],
+  sizes: [...MORROW_SHIRT_SIZES],
   info: [
     { label: 'Fabric', value: 'Cotton' },
     { label: 'Mood', value: 'Casual' },
@@ -90,7 +90,7 @@ export const BUDA_BROWN_SHIRT: Product = {
 };
 
 export const PRODUCTS_BY_ID: Readonly<Record<string, Product>> = {
-  [BUDA_BROWN_SHIRT.id]: BUDA_BROWN_SHIRT,
+  [MORROW_BROWN_SHIRT.id]: MORROW_BROWN_SHIRT,
 };
 
 export function getProductById(productId: string | null | undefined): Product | null {
