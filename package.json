@@ -1,8 +1,8 @@
 {
-  "name": "try-ajio",
+  "name": "try-vto",
   "private": true,
   "version": "0.1.0",
-  "description": "TRY — Independent virtual try-on clickable prototype in an AJIO-style shopping flow",
+  "description": "TRY — Independent virtual try-on clickable prototype in a mobile fashion shopping flow",
   "type": "module",
   "scripts": {
     "dev": "vite",

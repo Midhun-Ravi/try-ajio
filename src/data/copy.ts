@@ -1,6 +1,6 @@
 export const COPY = {
   app: {
-    title: 'AJIO',
+    title: 'TRY',
     prototypeTag: 'TRY Concept',
     skipToContent: 'Skip to main content',
     backAriaLabel: 'Go back',
@@ -10,7 +10,8 @@ export const COPY = {
     bagAriaLabel: 'Shopping bag',
   },
   disclosure: {
-    persistentLine: 'Independent educational concept. Not an official AJIO product.',
+    persistentLine:
+      'Independent educational concept. Not affiliated with or endorsed by any retailer or brand.',
     aboutButton: 'About & demo controls',
     aboutTitle: 'About TRY Prototype',
     closeButton: 'Close',
