@@ -1,6 +1,6 @@
 # TRY — Technical Specification (v1.1)
 
-**Project / repo:** `try-ajio` · **Status:** Implemented through M5 (awaiting PO sign-off for M6 release) · **Implementer:** Google Antigravity · **Reviewer:** ChatGPT (Product Owner); Claude (independent technical review)
+**Project / repo:** `try-vto` (originally `try-ajio`) · **Status:** Implemented through M5 (awaiting PO sign-off for M6 release) · **Implementer:** Google Antigravity · **Reviewer:** ChatGPT (Product Owner); Claude (independent technical review)
 
 **Legend**
 - **[C]** Confirmed requirement (from the approved brief).
@@ -18,7 +18,7 @@
 | D3 | Result always shows the **sample model**, labelled "Sample model" and "Simulated". | Yes |
 | D4 | One routing dependency: `react-router-dom`. No other runtime dependencies. | Yes |
 | D5 | On desktop the app renders in a **centered phone-width shell** (max 480px). | Yes |
-| D6 | Only the BUDA JEANS CO product is tappable on the listing; other cards show a small "Demo only" toast. | Yes |
+| D6 | Only the MORROW WEAVE product is tappable on the listing; other cards show a small "Demo only" toast. | Yes |
 | D7 | Failure state is triggered by a **discreet "Demo controls" toggle** (not random). | Yes |
 | D8 | Other colour swatches are displayed but non-interactive (only Brown has assets). | Yes |
 | D9 | No analytics of any kind. | Yes |
@@ -27,9 +27,9 @@
 
 ## 1. Product overview
 
-TRY is a high-fidelity, mobile-first **clickable prototype** of a "TRY ON ME" feature inside an AJIO-style shopping flow. [C]
+TRY is a high-fidelity, mobile-first **clickable prototype** of a "TRY ON ME" feature inside a typical mobile fashion e-commerce flow. [C]
 
-- It is **not** a standalone try-on app, **not** real AI, and **not** an official AJIO product. [C]
+- It is **not** a standalone try-on app, **not** real AI, and **not** affiliated with or endorsed by any retailer or brand. [C]
 - Every try-on result is a **pre-prepared static asset pair**. The "processing" is a timed simulation and is always labelled as such. [C]
 - Purpose: let a recruiter or reviewer experience the proposed journey and the product thinking behind it (consent, disclosure, failure handling, no auto size recommendation).
 - Hypothesis (unvalidated, stated as such in the prototype's "About" sheet): personalised garment visualisation may improve purchase confidence. The prototype does not measure or prove anything. [C]
@@ -41,7 +41,7 @@ Numbering is used by acceptance criteria in §16.
 
 | ID | Requirement | Src |
 |----|-------------|-----|
-| FR-1 | Listing: two-column men's shirt catalogue in AJIO style; one tappable demo product. | C |
+| FR-1 | Listing: two-column men's shirt catalogue in a typical e-commerce style; one tappable demo product. | C |
 | FR-2 | PDP: gallery, brand, name, price, MRP, discount %, colour options, size chips, product info, ratings and reviews, sticky Add To Bag, floating TRY ON ME. | C |
 | FR-3 | TRY ON ME sits near the bottom-right of the product photograph and does not cover key garment details (collar, buttons, pattern). | C |
 | FR-4 | Photo selection screen: purpose, photo guidelines, "Use sample photo", "Upload my photo" (simulated, D2), simulated-prototype disclosure, consent checkbox. | C |
@@ -52,7 +52,7 @@ Numbering is used by acceptance criteria in §16.
 | FR-9 | Size selection: list of sizes, some unavailable and not selectable; no recommended size anywhere. | C |
 | FR-10 | Add To Bag requires a valid (available) size. Without one, it opens the size sheet with an inline prompt. | C / P |
 | FR-11 | Bag screen: confirms added item with product, colour, size, demo price; Continue Shopping returns to the listing. No payment. | C |
-| FR-12 | Persistent discreet disclosure: "Independent educational concept. Not an official AJIO product." | C |
+| FR-12 | Persistent discreet disclosure: "Independent educational concept. Not affiliated with or endorsed by any retailer or brand." | C |
 | FR-13 | Back button and browser Back behave sensibly on every screen (see §6). | P |
 | FR-14 | Demo controls (discreet, in the About/Disclosure sheet): "Simulate failure on next try-on", "Reset demo". | P |
 
@@ -61,7 +61,7 @@ Numbering is used by acceptance criteria in §16.
 | ID | Requirement | Src |
 |----|-------------|-----|
 | NFR-1 | Stack: React, Vite, TypeScript (strict), plain CSS. Deploy on Vercel, source on GitHub. | C |
-| NFR-2 | ₹0 additional spend. No paid APIs, backend, DB, auth, cloud storage, scraping, live AJIO calls, payments. | C |
+| NFR-2 | ₹0 additional spend. No paid APIs, backend, DB, auth, cloud storage, scraping, live retailer API calls, payments. | C |
 | NFR-3 | No external runtime services; same-origin static assets are allowed. Offline operation is not guaranteed. | P |
 | NFR-4 | Mobile-first. Supported widths 320 to 1440px. No horizontal scroll at any width. | C |
 | NFR-5 | Performance targets (proposed): LCP under 2.5s on a mid-range phone over 4G; initial JS under 150 KB gzipped; each image 200 KB or less (WebP). | P |
@@ -86,16 +86,16 @@ Numbering is used by acceptance criteria in §16.
 ## 5. Recommended folder structure [P]
 
 ```
-try-ajio/
+try-vto/
 ├─ public/
 │  ├─ favicon.svg
 │  └─ robots.txt
-├─ references/                 # LOCAL ONLY, git-ignored (original AJIO screenshots)
+├─ references/                 # LOCAL ONLY, git-ignored (original reference screenshots)
 ├─ src/
 │  ├─ assets/
 │  │  ├─ catalogue/            # shirt-01.webp ... shirt-10.webp
-│  │  ├─ product/buda-brown-shirt/   # gallery-01.webp ... gallery-05.webp
-│  │  ├─ tryon/sample-model-01/      # before.webp, after-buda-brown.webp, thumb.webp
+│  │  ├─ product/morrow-brown-shirt/   # gallery-01.webp ... gallery-05.webp
+│  │  ├─ tryon/sample-model-01/      # before.webp, after-morrow-brown.webp, thumb.webp
 │  │  └─ icons/                # inline-SVG React components live in components/icons
 │  ├─ components/
 │  │  ├─ layout/               # AppShell, TopBar, DisclosureFooter, BottomNav
@@ -215,8 +215,8 @@ export interface RatingsSummary {
 }
 
 export interface Product {
-  id: string;             // 'buda-brown-shirt'
-  brand: string;          // 'BUDA JEANS CO'
+  id: string;             // 'morrow-brown-shirt'
+  brand: string;          // 'MORROW WEAVE'
   name: string;           // 'Men Regular Fit Shirt with Spread Collar'
   colourId: string;
   colours: ColourOption[];
@@ -236,11 +236,11 @@ export interface CatalogueItem {
   priceInr: number;
   mrpInr: number;
   image: ProductImage;
-  isDemoProduct: boolean; // true only for BUDA
+  isDemoProduct: boolean; // true only for MORROW
 }
 
 export interface TryOnAsset {
-  id: string;             // 'sample-model-01__buda-brown'
+  id: string;             // 'sample-model-01__morrow-brown'
   modelLabel: string;     // 'Sample model'
   before: ProductImage;
   after: ProductImage;
@@ -310,13 +310,13 @@ Rules:
 
 | Dataset | Requirement |
 |---------|-------------|
-| Demo product | Brand `BUDA JEANS CO`, name `Men Regular Fit Shirt with Spread Collar`, colour Brown, price ₹380, MRP ₹999. [C] |
+| Demo product | Brand `MORROW WEAVE`, name `Men Regular Fit Shirt with Spread Collar`, colour Brown, price ₹380, MRP ₹999. [C] |
 | Discount % | **Computed** from price and MRP (`Math.round((999-380)/999*100)` = 62%), never hardcoded. Label it "Demo price" in the About sheet. [P] |
 | Sizes | S, M, L, XL, XXL; **at least one unavailable** (XXL per reference; S–XL available) so the unavailable state is demonstrable. Availability is static reference data, not live inventory. [P] |
 | Colours | Brown (interactive) plus 2–3 display-only swatches. [P] |
 | Product info | Short, generic rows (fit, collar, sleeve, fabric) taken from the screenshot you supply. Do not invent fabric composition; copy from the screenshot or write "Demo content". [P] |
 | Ratings/reviews | Copy only legible values from the screenshot; omit unknown values; mark `isDemoData`. No fabricated named reviewers. Use only accurately transcribed anonymised snippets from screenshots, or omit written reviews if rights or accuracy are uncertain. [P] |
-| Catalogue | 8–10 shirt cards (even number for the 2-column grid), reference values where legible; otherwise clearly labelled fictional demo entries. Only BUDA is `isDemoProduct`. [P] |
+| Catalogue | 8–10 shirt cards (even number for the 2-column grid), reference values where legible; otherwise clearly labelled fictional demo entries. Only MORROW is `isDemoProduct`. [P] |
 | Copy | All disclosures, guidelines, errors, and consent text in `data/copy.ts`. |
 
 ## 11. Photographic asset requirements and naming conventions [P]
@@ -333,24 +333,24 @@ This is the **critical-path workstream** (see §20, R1).
 | File | Purpose |
 |------|---------|
 | `catalogue/shirt-01.webp` … `shirt-10.webp` | Listing cards |
-| `product/buda-brown-shirt/gallery-01.webp` … `-05.webp` | PDP gallery (`gallery-01` is the hero) |
+| `product/morrow-brown-shirt/gallery-01.webp` … `-05.webp` | PDP gallery (`gallery-01` is the hero) |
 | `tryon/sample-model-01/before.webp` | Sample person, neutral plain top |
-| `tryon/sample-model-01/after-buda-brown.webp` | Same person wearing the brown shirt |
+| `tryon/sample-model-01/after-morrow-brown.webp` | Same person wearing the brown shirt |
 | `tryon/sample-model-01/thumb.webp` | Photo-option card thumbnail |
 
 **Asset production protocol**
 - Create a wholly fictional synthetic adult male model and original synthetic brown shirt imagery outside the app. Generate the before image, then edit only the garment to create the after image. Match garment details to the synthetic catalogue hero.
 - QA identity, proportions, pose, hands, crop, background, lighting, collar, buttons, pattern and colour. Reject visibly inconsistent pairs. These are illustrative assets, not measured AI fidelity.
 - Label the model and preview as synthetic and simulated. No real person's photo or consent record is required for wholly synthetic assets; avoid intentional likenesses of real people.
-- Record asset provenance and applicable usage rights; strip metadata. Do not redistribute original AJIO screenshots or product photos without appropriate rights. Use meaningful alt text.
+- Record asset provenance and applicable usage rights; strip metadata. Do not redistribute original reference screenshots or product photos without appropriate rights. Use meaningful alt text.
 
 ## 12. Screen-by-screen implementation specifications
 
 ### Screen 1 — Listing (`/`)
-- Top bar: AJIO-style header (back, title "Men's Shirts" or as per screenshot, wishlist, bag icon with count from state).
+- Top bar: e-commerce-style header (back, title "Men's Shirts" or as per screenshot, wishlist, bag icon with count from state).
 - Filter/sort row per screenshot (visual only, non-functional; show a "Demo only" toast on tap).
 - 2-column grid, 8–10 `ProductCard`s: image, brand, name, price, MRP struck through, discount %.
-- BUDA card is a `<a>`/`<Link>` to `/product/buda-brown-shirt`. Other cards are `<button>` elements that show a toast "This is a demo. Only one product is interactive." [D6]
+- MORROW card is a `<a>`/`<Link>` to `/product/morrow-brown-shirt`. Other cards are `<button>` elements that show a toast "This is a demo. Only one product is interactive." [D6]
 - Sticky bottom nav only if present in the screenshot and only if it doesn't collide with the disclosure footer (§8 of the brief).
 
 ### Screen 2 — PDP (`/product/:productId`)
@@ -443,7 +443,7 @@ This is the **critical-path workstream** (see §20, R1).
 - `noindex` meta, `robots.txt` Disallow.
 
 **Repository hygiene (important)**
-- AJIO screenshots may contain personal data (name, address, phone, pincode, order or account details). Store originals only in `/references` (git-ignored). Crop or redact **before** deriving any asset. Remember Git history is permanent: a committed screenshot can't be fully undone by deleting it later, so never commit originals. [C: "Never expose personal information from reference screenshots"]
+- Reference screenshots may contain personal data (name, address, phone, pincode, order or account details). Store originals only in `/references` (git-ignored). Crop or redact **before** deriving any asset. Remember Git history is permanent: a committed screenshot can't be fully undone by deleting it later, so never commit originals. [C: "Never expose personal information from reference screenshots"]
 - Strip EXIF/GPS metadata from every photo asset (the WebP export step must remove it).
 - Do not commit any personal reference material; document synthetic asset provenance.
 - No secrets exist in this project; none should be added.
@@ -456,7 +456,7 @@ Format: Given / When / Then, abbreviated.
 
 | ID | Criterion |
 |----|-----------|
-| AC-1 | Listing shows a 2-column grid at 360–430px; tapping the BUDA card opens its PDP; tapping any other card shows a toast and does not navigate. |
+| AC-1 | Listing shows a 2-column grid at 360–430px; tapping the MORROW card opens its PDP; tapping any other card shows a toast and does not navigate. |
 | AC-2 | PDP displays brand, name, ₹380, struck ₹999, a computed discount (62%), colours, sizes, product info, ratings; sticky Add To Bag never overlaps content at the bottom of scroll. |
 | AC-3 | TRY ON ME is visible near the bottom-right of the photo on every gallery image at 320, 360, 390, 430px, does not overlap the pagination dots, and is at least 44px high. |
 | AC-4 | Add To Bag with no size selected opens the size sheet with a message and adds nothing to the bag. |
@@ -473,7 +473,7 @@ Format: Given / When / Then, abbreviated.
 | AC-15 | Browser Back never returns to the generating screen after success; Back from the bag returns to a sensible earlier screen. |
 | AC-16 | No horizontal scroll at 320, 360, 390, 430, 768, 1280px. On desktop the shell is centered at max 480px. |
 | AC-17 | Network tab shows no requests other than the app's own static files; no storage entries are created. |
-| AC-18 | Disclosure "Independent educational concept. Not an official AJIO product." is visible on every screen (footer or About entry), and the About sheet contains the unvalidated-hypothesis note. |
+| AC-18 | Disclosure "Independent educational concept. Not affiliated with or endorsed by any retailer or brand." is visible on every screen (footer or About entry), and the About sheet contains the unvalidated-hypothesis note. |
 | AC-19 | Lighthouse (mobile) Accessibility 95 or higher; Performance 85 or higher on the production URL. (proposed targets) |
 | AC-20 | `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` all pass with zero errors. |
 
@@ -522,9 +522,9 @@ Develop locally; commit each working milestone. Review before moving forward. De
 ## 19. GitHub and Vercel deployment requirements [P]
 
 **GitHub**
-- Repo `try-ajio`; default branch `main`; local milestone commits; feature branches and PRs optional.
+- Repo `try-vto`; default branch `main`; local milestone commits; feature branches and PRs optional.
 - `.gitignore`: `node_modules`, `dist`, `.vercel`, `.env*`, `/references`, `.DS_Store`.
-- README: what it is, "not an official AJIO product", the simulated-prototype statement, setup (`npm i`, `npm run dev`), scripts, folder map, asset sources/licences, link to the live URL.
+- README: what it is, "not affiliated with or endorsed by any retailer or brand", the simulated-prototype statement, setup (`npm i`, `npm run dev`), scripts, folder map, asset sources/licences, link to the live URL.
 - Repo visibility is your call: public is better for a portfolio; if public, the image-rights questions in §20 R2 apply to the repo as well as the site.
 
 **Vercel (Hobby tier, ₹0)**
@@ -542,9 +542,9 @@ Develop locally; commit each working milestone. Review before moving forward. De
 | ID | Risk | Likelihood / impact | Mitigation |
 |----|------|---------------------|------------|
 | R1 | **Before/after asset quality** is the critical path; poor consistency undermines the whole concept ("accuracy over attractiveness"). | High / High | Synthetic asset protocol (§11); QA before core implementation. |
-| R2 | **Third-party imagery and brand use.** Screenshots/product photos of a real brand on a public URL may breach copyright/trademark regardless of disclaimers. I'm not a lawyer. | Medium / Medium–High | Keep the disclosure, `noindex`, avoid the AJIO logo/wordmark where practical, use original synthetic product visuals; no unlicensed crops, share the link selectively, and take down on request. |
+| R2 | **Third-party imagery and brand use.** Screenshots/product photos of a real brand on a public URL may breach copyright/trademark regardless of disclaimers. I'm not a lawyer. | Medium / Medium–High | Keep the disclosure, `noindex`, avoid the reference retailer's logo/wordmark where practical, use original synthetic product visuals; no unlicensed crops, share the link selectively, and take down on request. |
 | R3 | **Misleading perception:** users may believe it is their photo/AI. | Medium / High | "Sample model" + "Simulated" labels on Screens 3–5; honest copy; no "on you" phrasing (see the copy flag in Screen 3). |
-| R4 | **Pixel-matching AJIO** takes more effort than expected (proprietary fonts, icons, density). | High / Medium | Use system fonts and inline SVG; match hierarchy and spacing, not every glyph; timebox visual polish to M5. |
+| R4 | **Pixel-matching the reference retailer UI** takes more effort than expected (proprietary fonts, icons, density). | High / Medium | Use system fonts and inline SVG; match hierarchy and spacing, not every glyph; timebox visual polish to M5. |
 | R5 | Sticky bar, FAB, safe-area and iOS Safari viewport (`100vh`) bugs. | High / Medium | Use `100dvh`, `env(safe-area-inset-*)`, test on real iOS early (M2). |
 | R6 | Slider gesture conflicts with page scroll. | Medium / Medium | `touch-action: pan-y`, pointer events with capture, tested on real phones. |
 | R7 | Identity/consent of the sample model on a public site. | Medium / High | Use wholly synthetic adult model; document provenance and strip metadata. |
@@ -552,7 +552,7 @@ Develop locally; commit each working milestone. Review before moving forward. De
 | R9 | Portfolio reviewers may ask why TRY was chosen despite lower RICE scores. | Medium / Low (for the build) | Out of scope for this spec; your write-up should state the rationale and the unvalidated hypothesis plainly. |
 
 ### Assumptions
-- A1: Screenshots will include listing, PDP, size selection and bag views; if bag/size views are missing, those screens are designed from the AJIO patterns I can infer and flagged for your review.
+- A1: Screenshots will include listing, PDP, size selection and bag views; if bag/size views are missing, those screens are designed from the reference patterns I can infer and flagged for your review.
 - A2: One sample person, one garment, one result. No multi-garment or multi-colour try-on.
 - A3: English only; INR only; one currency format.
 - A4: Light theme only.
@@ -576,7 +576,7 @@ The prototype is **done** when all of the following are true:
 4. The consent acknowledgement gates generation; the failure, retry and cancellation paths are demonstrable on demand.
 5. No photo is collected or transmitted; no external runtime requests, application storage, or analytics exist (verified in the Network and Application tabs).
 6. No personal information from reference screenshots exists anywhere in the repo or its history; EXIF is stripped from all assets.
-7. The disclosure "Independent educational concept. Not an official AJIO product." is present and discreet; the hypothesis is stated as unvalidated.
+7. The disclosure "Independent educational concept. Not affiliated with or endorsed by any retailer or brand." is present and discreet; the hypothesis is stated as unvalidated.
 8. The app is deployed on Vercel at a stable URL; `main` is the production branch; the README is complete.
 9. Lint, typecheck, unit tests and build pass with zero errors; no dependencies beyond those approved in §4.
 10. Synthetic asset provenance and applicable rights are recorded.

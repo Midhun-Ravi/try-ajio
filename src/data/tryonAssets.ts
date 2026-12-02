@@ -1,4 +1,4 @@
-import afterBudaBrown from '../assets/tryon/sample-model-01/after-buda-brown.webp';
+import afterMorrowBrown from '../assets/tryon/sample-model-01/after-morrow-brown.webp';
 import beforeModel from '../assets/tryon/sample-model-01/before.webp';
 import thumbModel from '../assets/tryon/sample-model-01/thumb.webp';
 import { DEFAULT_TRYON_ASSET_ID, DEMO_PRODUCT_ID } from '../lib/constants';
@@ -15,9 +15,9 @@ export const SAMPLE_MODEL_TRYON_ASSET: TryOnAsset = {
     height: 1080,
   },
   after: {
-    id: 'sample-model-01-after-buda-brown',
-    src: afterBudaBrown,
-    alt: 'Sample model shown wearing the BUDA JEANS CO brown regular fit shirt (simulated result)',
+    id: 'sample-model-01-after-morrow-brown',
+    src: afterMorrowBrown,
+    alt: 'Sample model shown wearing the MORROW WEAVE brown regular fit shirt (simulated result)',
     width: 810,
     height: 1080,
   },

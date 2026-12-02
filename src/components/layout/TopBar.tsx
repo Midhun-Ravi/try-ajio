@@ -41,7 +41,11 @@ export function TopBar({ title, subtitle, showBack, showUtilityIcons }: TopBarPr
           >
             <BackIcon />
           </button>
-        ) : null}
+        ) : (
+          <span className="top-bar__mark" aria-hidden="true">
+            {COPY.app.title}
+          </span>
+        )}
 
         {title ? (
           <div className="top-bar__heading-group">

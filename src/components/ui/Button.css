@@ -26,7 +26,7 @@
 }
 
 .ui-btn--primary:hover:not(:disabled) {
-  background-color: #2f2f33;
+  background-color: var(--color-bg-dark-hover);
 }
 
 .ui-btn--secondary {
@@ -41,7 +41,7 @@
 
 .ui-btn--text {
   background-color: transparent;
-  color: var(--color-accent-teal);
+  color: var(--color-accent);
   padding: 0 var(--space-2);
 }
 

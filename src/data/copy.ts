@@ -1,6 +1,6 @@
 export const COPY = {
   app: {
-    title: 'AJIO',
+    title: 'TRY',
     prototypeTag: 'TRY Concept',
     skipToContent: 'Skip to main content',
     backAriaLabel: 'Go back',
@@ -10,7 +10,8 @@ export const COPY = {
     bagAriaLabel: 'Shopping bag',
   },
   disclosure: {
-    persistentLine: 'Independent educational concept. Not an official AJIO product.',
+    persistentLine:
+      'Independent educational concept. Not affiliated with or endorsed by any retailer or brand.',
     aboutButton: 'About & demo controls',
     aboutTitle: 'About TRY Prototype',
     closeButton: 'Close',
@@ -29,7 +30,7 @@ export const COPY = {
     resetDemoDone: 'Demo state reset.',
   },
   demoToasts: {
-    nonInteractiveProduct: 'Demo only — tap the BUDA JEANS CO brown shirt to view details.',
+    nonInteractiveProduct: 'Demo only — tap the MORROW WEAVE brown shirt to view details.',
     filterDemoOnly: 'Demo only — catalogue filters and sorting are illustrative.',
     colourDemoOnly: 'Demo only — only Brown has product and try-on assets.',
     controlDemoOnly: 'Demo only — this control is non-interactive in the prototype.',
@@ -40,7 +41,7 @@ export const COPY = {
       topBarTitle: "Men's Shirts",
       topBarSubtitle: '5 Demo Products',
       heading: "Men's Shirts",
-      demoBanner: 'Demo catalogue · Interactive product: BUDA JEANS CO',
+      demoBanner: 'Demo catalogue · Interactive product: MORROW WEAVE',
       filterChips: ['By Tomorrow', 'Category', 'Size & Fit', 'Price'],
       sortByLabel: 'SORT BY',
       sortByValue: 'Relevance',
@@ -49,7 +50,7 @@ export const COPY = {
     },
     product: {
       topBarTitle: 'Product Details',
-      heading: 'BUDA JEANS CO Men Regular Fit Shirt',
+      heading: 'MORROW WEAVE Men Regular Fit Shirt',
       tryOnCta: 'TRY ON ME',
       tryOnAriaLabel: 'Try this shirt on a sample model (simulated)',
       priceInclusive: 'Price inclusive of all taxes. Demo price.',

@@ -38,7 +38,7 @@
 
 .photo-select-screen__notice {
   padding: var(--space-3);
-  border-left: 3px solid var(--color-accent-teal);
+  border-left: 3px solid var(--color-accent);
   border-radius: var(--radius-sm);
   background-color: var(--color-bg-subtle);
   font-size: var(--text-xs);
@@ -65,5 +65,5 @@
   min-height: var(--touch-target-min);
   font-size: var(--text-sm);
   font-weight: 600;
-  color: var(--color-accent-teal);
+  color: var(--color-accent);
 }

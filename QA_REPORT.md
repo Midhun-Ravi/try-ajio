@@ -1,8 +1,11 @@
 # TRY — Quality Assurance Report (v1.0 Release)
 
-**Project:** `try-ajio` (Virtual Try-On Portfolio Prototype)
+**Project:** `try-vto` (audited as `try-ajio`) (Virtual Try-On Portfolio Prototype)
 **Baseline Specification:** `TECH_SPEC.md` v1.1
 **Production URL:** https://try-ajio.vercel.app
+
+> Note (2 Dec 2026): the project was renamed from `try-ajio` to `try-vto` after this audit. The demo brand was also changed from `BUDA JEANS CO` to the invented `MORROW WEAVE` (paths now `/product/morrow-brown-shirt`), and the colour palette was replaced with an original TRY identity. URLs, brand names and paths below describe the original audited deployment and are kept as a historical record.
+
 **Scope:** End-to-end QA, accessibility review, visual refinement, and M6.4 final production verification
 
 ---
@@ -28,7 +31,7 @@
 | AC-15 | Browser Back from `/try/result` skips `/try/generating`; Back from Bag returns sensibly | Browser navigation check | **Pass** |
 | AC-16 | Zero horizontal scroll at `320`, `360`, `390`, `440`, `1280px`; desktop shell centered `480px` | Browser viewport checks | **Pass** |
 | AC-17 | Zero external network requests; zero `localStorage`/`sessionStorage`/`indexedDB` entries | Automated (`privacyGuards.test.ts`) + Browser network log | **Pass** |
-| AC-18 | Persistent disclosure `"Independent educational concept. Not an official AJIO product."` + `AboutSheet` unvalidated hypothesis | Automated (`routes.test.tsx`) + Browser | **Pass** |
+| AC-18 | Persistent disclosure `"Independent educational concept. Not affiliated with or endorsed by any retailer or brand."` + `AboutSheet` unvalidated hypothesis | Automated (`routes.test.tsx`) + Browser | **Pass** |
 | AC-19 | Lighthouse (mobile) Accessibility `>= 95`, Performance `>= 85` on production URL | `lighthouse@12.2.1` mobile audit on `https://try-ajio.vercel.app/` (`Accessibility: 100`, `Performance: 99`, `Best Practices: 100`, `SEO: 50`) | **Pass** |
 | AC-20 | `lint`, `typecheck`, `test`, `build` pass with zero errors | Automated CLI verification | **Pass** |
 

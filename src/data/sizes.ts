@@ -1,6 +1,6 @@
 import type { SizeOption } from '../types/models';
 
-export const BUDA_SHIRT_SIZES: readonly SizeOption[] = [
+export const MORROW_SHIRT_SIZES: readonly SizeOption[] = [
   { label: 'S', available: true },
   { label: 'M', available: true },
   { label: 'L', available: true },

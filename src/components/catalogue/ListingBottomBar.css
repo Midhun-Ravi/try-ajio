@@ -28,7 +28,7 @@
 }
 
 .listing-bottom-bar__btn:hover {
-  background-color: #2b2b2e;
+  background-color: var(--color-bg-dark-hover);
 }
 
 .listing-bottom-bar__stack {

@@ -9,7 +9,7 @@ import type { CatalogueItem } from '../types/models';
 export const CATALOGUE_ITEMS: readonly CatalogueItem[] = [
   {
     id: DEMO_PRODUCT_ID,
-    brand: 'BUDA JEANS CO',
+    brand: 'MORROW WEAVE',
     name: 'Men Regular Fit Shirt with Spread Collar',
     priceInr: 380,
     mrpInr: 999,
@@ -20,7 +20,7 @@ export const CATALOGUE_ITEMS: readonly CatalogueItem[] = [
     image: {
       id: 'catalogue-shirt-01',
       src: shirt01,
-      alt: 'BUDA JEANS CO Men Regular Fit Brown Shirt',
+      alt: 'MORROW WEAVE Men Regular Fit Brown Shirt',
       width: 600,
       height: 800,
     },
