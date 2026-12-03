@@ -47,7 +47,7 @@ npm run dev
 
 ```text
 try-vto/
-├─ public/             # favicon.svg, robots.txt (Disallow: /)
+├─ public/             # favicon.svg, og-image.jpg (link preview), robots.txt (blocks search engines, allows link-preview bots)
 ├─ references/         # Local-only reference screenshots (git-ignored)
 ├─ src/
 │  ├─ assets/          # Synthetic static .webp assets (catalogue, product, tryon)
