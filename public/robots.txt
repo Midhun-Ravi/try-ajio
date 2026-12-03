@@ -1,2 +1,19 @@
+# Link-preview bots may read the page so shared links show a title and image.
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Slackbot-LinkExpanding
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
+
+# Search engines and everything else stay blocked (NFR-9).
 User-agent: *
 Disallow: /
