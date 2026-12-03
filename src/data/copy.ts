@@ -82,7 +82,7 @@ export const COPY = {
       topBarTitle: 'Virtual Try-On',
       heading: 'Visualise on a sample model',
       purposeBody:
-        'Preview how this garment looks on a full upper-body reference before selecting your size.',
+        'See how this shirt looks on a sample model. The preview shows style and colour, not fit or size.',
       guidelinesHeading: 'Guidelines for the live feature',
       guidelines: [
         { id: 'light', text: 'Bright, even front lighting' },
@@ -132,8 +132,13 @@ export const COPY = {
       beforeLabel: 'Before',
       afterLabel: 'After',
       splitLabel: '50 / 50',
+      lookNotFitHeading: 'See the look, not the fit',
+      lookNotFitBody:
+        'This preview shows the style and colour on a sample model. It cannot show how this shirt will fit you or which size you need.',
       fitDisclaimer:
-        'Simulated preview on a sample model. Actual fit, size, fabric behaviour and colour accuracy may differ in real life.',
+        'Simulated preview. Fabric drape and colour may also look different in real life.',
+      fitGuidance:
+        'For fit, choose your size as you normally would. TRY does not recommend a size.',
       selectSizeCta: 'Select Size',
       chooseAnotherCta: 'Try another photo',
       backToProductCta: 'Return to product details',
@@ -157,7 +162,8 @@ export const COPY = {
     },
     sizeSheet: {
       title: 'Select Size',
-      helperNote: 'Check the size chart on the product page.',
+      helperNote:
+        'The try-on preview shows the look, not the fit. Choose the size you normally wear.',
       missingSizePrompt: 'Please select an available size to add to bag.',
       addToBagCta: 'Add To Bag',
       cancelCta: 'Cancel',
