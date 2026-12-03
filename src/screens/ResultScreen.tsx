@@ -41,12 +41,31 @@ export function ResultScreen() {
 
       <ProductContextStrip product={product} colourId={state.selectedColourId} />
 
+      <aside
+        className="result-screen__look-not-fit"
+        aria-labelledby="result-look-not-fit-heading"
+        data-testid="look-not-fit-notice"
+      >
+        <h2 id="result-look-not-fit-heading" className="result-screen__look-not-fit-heading">
+          {COPY.screens.result.lookNotFitHeading}
+        </h2>
+        <p className="result-screen__look-not-fit-body">{COPY.screens.result.lookNotFitBody}</p>
+      </aside>
+
       {tryOnAsset ? <CompareSlider before={tryOnAsset.before} after={tryOnAsset.after} /> : null}
 
       <p className="result-screen__disclaimer">{COPY.screens.result.fitDisclaimer}</p>
 
       <div className="result-screen__actions">
-        <Button variant="primary" fullWidth onClick={handleSelectSize}>
+        <p id="result-fit-guidance" className="result-screen__fit-guidance">
+          {COPY.screens.result.fitGuidance}
+        </p>
+        <Button
+          variant="primary"
+          fullWidth
+          onClick={handleSelectSize}
+          aria-describedby="result-fit-guidance"
+        >
           {COPY.screens.result.selectSizeCta}
         </Button>
 

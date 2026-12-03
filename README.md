@@ -11,6 +11,7 @@ TRY explores adding a **TRY ON ME** virtual try-on flow inside a typical mobile 
 - **Simulated prototype:** No real AI inference runs. All try-on previews are pre-prepared static synthetic `.webp` asset pairs (`3500ms` simulated processing; `2000ms` simulated failure when toggled in Demo Controls).
 - **Zero personal photo collection:** The prototype does not open a camera or system file picker, does not read user files, and does not upload or store photos. Selecting "Upload my photo (Simulated)" opens an informational dialog and continues with the predefined synthetic sample model.
 - **No fit or size prediction:** TRY never recommends a size or claims to verify physical fit, fabric drape, or colour accuracy.
+- **See the look, not the fit (v1.1):** A 4-person test found all 4 testers read the preview as a fit guarantee. The result screen now leads with a "See the look, not the fit" notice above the slider, ties fit guidance to the Select Size button, and repeats the message on the photo screen and size sheet. The change has not been re-tested with users yet.
 - **No external runtime services:** No backend, database, authentication, analytics, checkout, or payment processing. All session state lives in memory only; refreshing resets the session.
 - **Unvalidated hypothesis:** Personalised garment visualisation may improve purchase confidence. This prototype does not measure, validate, or prove this hypothesis.
 
